@@ -1466,19 +1466,25 @@ function openEvent(k){
 
 /* ---------- PHOTOS ---------- */
 let PH=null,PHBLOCK=false;
+const IN_FRAME=(()=>{try{return window.top!==window}catch(e){return true}})();
+function fileName(u){const m=u.match(/\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/]+)/);return m?m[1]:null}
+function backupURL(u,w){const f=fileName(u);return f?`https://commons.wikimedia.org/wiki/Special:FilePath/${f}?width=${w}`:null}
+function loadImg(img,urls,ok,fail){let k=0;const next=()=>{const u=urls[k++];if(!u){fail&&fail();return}img.src=u};img.onload=()=>ok&&ok();img.onerror=next;next()}
+let PHFAILS=0,PHOKS=0;
 function photoStrip(i,hero){
  const L_=PH&&PH[i];if(!L_)return '';
  const items=hero?L_.slice(0,1):L_;
- return `<div class="photos${hero?' hero':''}" data-pi="${i}">${items.map((p,k)=>`<figure class="ph" style="background:linear-gradient(135deg,${esc(p[6][0]||'#ccc')},${esc(p[6][1]||p[6][0]||'#999')})"><button data-ph="${k}" aria-label="Open photo: ${esc(p[2])}"><img loading="lazy" decoding="async" alt="${esc(p[2])}" data-src="${esc(p[0])}"></button><a class="off" href="${esc(p[5])}" target="_blank" rel="noopener">View photo ↗</a><figcaption>${esc(p[2])}</figcaption></figure>`).join('')}</div>
+ return `<div class="photos${hero?' hero':''}" data-pi="${i}">${items.map((p,k)=>`<figure class="ph" style="background:linear-gradient(135deg,${esc(p[6][0]||'#ccc')},${esc(p[6][1]||p[6][0]||'#999')})"><button data-ph="${k}" aria-label="Open photo: ${esc(p[2])}"><img loading="lazy" decoding="async" alt="${esc(p[2])}" data-src="${esc(p[0])}"></button><a class="off" href="${esc(p[5])}" target="_blank" rel="noopener">Photo unavailable · view on Wikimedia Commons ↗</a><figcaption>${esc(p[2])}</figcaption></figure>`).join('')}</div>
  ${hero&&L_.length>1?`<button class="btn small" data-allph="${i}">All ${L_.length} photos</button>`:''}
- <p class="phnote"${PHBLOCK?'':' hidden'}>Photos can't display in this preview. They appear when the app is hosted on your own site; meanwhile, tap to view each on Wikimedia Commons.</p>`;
+ <p class="phnote"${PHBLOCK?'':' hidden'}>Photos can't display in this preview inside Claude. They appear on your own website; meanwhile, tap to view each on Wikimedia Commons.</p>`;
 }
 function wirePhotos(){
  panel.querySelectorAll('.photos img').forEach(img=>{
-  const fig=img.closest('figure');
-  img.onload=()=>img.classList.add('ok');
-  img.onerror=()=>{fig.classList.add('blocked');if(!PHBLOCK){PHBLOCK=true}panel.querySelectorAll('.phnote').forEach(n=>n.hidden=false)};
-  if(PHBLOCK)fig.classList.add('blocked');else img.src=img.dataset.src;
+  const fig=img.closest('figure'),u=img.dataset.src;
+  if(PHBLOCK){fig.classList.add('blocked');return}
+  loadImg(img,[u,backupURL(u,500),backupURL(u,330)].filter(Boolean),()=>{img.classList.add('ok');PHOKS++},()=>{
+   fig.classList.add('blocked');PHFAILS++;
+   if(IN_FRAME&&!PHOKS&&PHFAILS>=2){PHBLOCK=true;panel.querySelectorAll('.photos figure').forEach(f=>{if(!f.querySelector('img.ok'))f.classList.add('blocked')});panel.querySelectorAll('.phnote').forEach(n=>n.hidden=false)}});
  });
  panel.querySelectorAll('.photos').forEach(s=>s.onclick=e=>{const b=e.target.closest('[data-ph]');if(!b||PHBLOCK)return;lightbox(+s.dataset.pi,+b.dataset.ph)});
  panel.querySelectorAll('[data-allph]').forEach(b=>b.onclick=()=>{if(PHBLOCK)openPlace(+b.dataset.allph,true);else lightbox(+b.dataset.allph,0)});
@@ -1486,9 +1492,10 @@ function wirePhotos(){
 function lightbox(i,k){
  const L_=PH[i],box=$('#lb');
  box.innerHTML=`<div class="lbbar"><span>${esc(P(i)[2])}</span><button class="icon" id="lbx" aria-label="Close">×</button></div>
- <div class="lbtrack" id="lbt">${L_.map(p=>`<figure><img alt="${esc(p[2])}" src="${esc(p[1])}"><figcaption>${esc(p[2])}<br><span>Photo: ${esc(p[3])} · ${esc(p[4].replace(/-/g,' '))} · <a href="${esc(p[5])}" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure>`).join('')}</div>
+ <div class="lbtrack" id="lbt">${L_.map(p=>`<figure><img alt="${esc(p[2])}" data-src="${esc(p[1])}"><figcaption>${esc(p[2])}<br><span>Photo: ${esc(p[3])} · ${esc(p[4].replace(/-/g,' '))} · <a href="${esc(p[5])}" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure>`).join('')}</div>
  ${L_.length>1?`<button class="icon lbp" id="lbp" aria-label="Previous photo">‹</button><button class="icon lbn" id="lbn" aria-label="Next photo">›</button>`:''}`;
  box.hidden=false;const t=$('#lbt');
+ t.querySelectorAll('img').forEach(img=>{const u=img.dataset.src;loadImg(img,[u,backupURL(u,1280),backupURL(u,960),backupURL(u,500)].filter(Boolean),null,()=>{img.replaceWith(Object.assign(document.createElement('p'),{textContent:'This photo could not be loaded. Use the Wikimedia Commons link below.'}))})});
  requestAnimationFrame(()=>{t.children[k]?.scrollIntoView({behavior:'instant',inline:'center',block:'nearest'});box.classList.add('open')});
  const cur=()=>Math.round(t.scrollLeft/t.clientWidth);
  const to=n=>t.children[Math.max(0,Math.min(L_.length-1,n))].scrollIntoView({behavior:RM?'instant':'smooth',inline:'center',block:'nearest'});
@@ -2012,7 +2019,7 @@ Promise.all(['data.json','verses.json'].map(u=>fetch(u).then(r=>r.json()))).then
  D.places.forEach((p,i)=>p[9].forEach(vs=>{const b=vs.split('.')[0];((BYBOOK[b]=BYBOOK[b]||{})[i]=BYBOOK[b][i]||[]).push(vs)}));
  buildCH2P();applyKids();route();initSync();window.addEventListener('hashchange',()=>{if(location.hash.slice(1)!==lastHash)route()});
  return fetch('base.json').then(r=>r.json());
-}).then(b=>{BASE=b;buildBase();tryTiles();fetch('eras.json').then(r=>r.json()).then(e=>{EOV=e;ERA_CUR=undefined;syncEra()}).catch(()=>{});return fetch('photos.json').then(r=>r.json())}).then(ph=>{PH=ph;if(S.place!=null&&lastHash.startsWith('place-'))openPlace(S.place,S.mode!=='book');else if(S.mode==='journey'&&JR&&S.step>=0)journeyPanel()}).catch(err=>{panel.innerHTML='<div class="empty">The atlas data could not be loaded. Please reload the page.</div>';console.error(err)});
+}).then(b=>{BASE=b;buildBase();tryTiles();fetch('eras.json').then(r=>r.json()).then(e=>{EOV=e;ERA_CUR=undefined;syncEra()}).catch(()=>{});return fetch('photos.json').then(r=>r.json())}).then(ph=>{PH=ph;if(S.mode==='today'&&S.place==null){const st=panel.scrollTop;renderToday(false);panel.scrollTop=st}else if(S.place!=null&&lastHash.startsWith('place-'))openPlace(S.place,S.mode!=='book');else if(S.mode==='journey'&&JR&&S.step>=0)journeyPanel()}).catch(err=>{panel.innerHTML='<div class="empty">The atlas data could not be loaded. Please reload the page.</div>';console.error(err)});
 }
 </script>
 </body>
