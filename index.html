@@ -1186,6 +1186,7 @@ function renderBook(fit){
   const top=k<10&&list.length<=40;m.bindTooltip(esc(P(i)[2]),{className:top?'lbl':'lbl auto',direction:'right',offset:[8,0],permanent:(top||list.length<=150)&&!!best[i]});
   m.on('click',()=>openPlace(i));
  });
+ list.forEach(([i])=>{const sh=shapeOf(i);if(sh&&sh[0]==='l')drawShape(i,rg,false)});
  const spts=drawSetting(S.book);
  if(fit&&pts.length)goBounds(pts.concat(spts),{padding:[30,30],maxZoom:9});else if(fit&&spts.length)goBounds(spts,{padding:[60,60],maxZoom:7});fadePts();
  const opts=D.books.map((x,k)=>(k===0?'<optgroup label="Old Testament">':k===39?'</optgroup><optgroup label="New Testament">':'')+`<option value="${x[0]}"${x[0]===S.book?' selected':''}>${esc(x[1])}</option>`).join('')+'</optgroup>';
@@ -1217,14 +1218,16 @@ function openPlace(i,fromSearch){
  const others=D.books.filter(b=>groups[b[0]]&&b[0]!==(inBook.length?S.book:''));
  const show=inBook.length?inBook:p[9];
  const c=confC(p[5]);
- setSheet('half');panel.scrollTop=0;go(ll(i),Math.max(map.getZoom(),9));
- rg.clearLayers();L.circleMarker(ll(i),{renderer:R.pts,pane:'pts',radius:16,color:css('--ink'),weight:2,fill:false,interactive:false}).addTo(rg);
+ setSheet('half');panel.scrollTop=0;
+ {const sb=shapeBounds(i);if(sb&&(sb.getNorth()-sb.getSouth()>.15||sb.getEast()-sb.getWest()>.15))goBounds([[sb.getSouth(),sb.getWest()],[sb.getNorth(),sb.getEast()]],{padding:[40,40],maxZoom:9});else go(ll(i),Math.max(map.getZoom(),9))}
+ rg.clearLayers();drawShape(i,rg,true);L.circleMarker(ll(i),{renderer:R.pts,pane:'pts',radius:16,color:css('--ink'),weight:2,fill:false,interactive:false}).addTo(rg);
  if(S.mode!=='book'){stopAnim();fg.clearLayers();rg.clearLayers();JR=null;mk(i,{r:8}).addTo(fg);L.circleMarker(ll(i),{renderer:R.pts,pane:'pts',radius:16,color:css('--ink'),weight:2,fill:false,interactive:false}).addTo(rg)}
  panel.innerHTML=`
  <div class="row between"><button class="btn" id="back">‹ ${S.mode==='today'?'Today':S.mode==='passport'?'Passport':S.mode==='plan'?'Plan':S.mode==='book'?esc(BK[S.book][1]):S.mode==='read'?esc(BK[S.rb][1])+' '+S.rc:'Back'}</button>${tools(false)}</div>
  <h2>${esc(p[2])}</h2>
  <div class="row"><span class="chip"><i class="dot c${c}"></i>Location ${CONFW[c]}</span><span class="chip">${esc(p[6])}</span><span class="chip">${p[9].length} verse${p[9].length>1?'s':''}</span></div>
  ${photoStrip(i)}
+ ${(p[10]||[]).length?`<p class="small">The BSB also calls it <b>${p[10].map(esc).join('</b>, <b>')}</b>.</p>`:''}
  <p class="small mute">Identified with ${esc(p[8])}.${p[7]>1?` Scholars propose ${p[7]} possible identifications; the most supported is shown.`:''} <a href="https://www.openbible.info/geo/ancient/${esc(p[0])}/${esc(p[1])}" target="_blank" rel="noopener">Sources and alternatives</a></p>
  <h3>${inBook.length?'In '+esc(BK[S.book][1]):'Where Scripture names it'}</h3>
  <div id="vv">${show.slice(0,12).map(verseHTML).join('')}</div>
@@ -1554,8 +1557,8 @@ const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 function markNames(text,ids){
  let h=esc(text);const extra=[];
  ids.slice().sort((a,b)=>P(b)[2].length-P(a)[2].length).forEach(i=>{
-  const re=new RegExp('(^|[^\\w>])('+reEsc(esc(P(i)[2]))+')(?![\\w<])');
-  if(re.test(h))h=h.replace(re,`$1<button class="pn" data-p="${i}">$2</button>`);else extra.push(i)});
+  let hit=false;for(const nm of allNames(i)){const re=new RegExp('(^|[^\\w>])('+reEsc(esc(nm))+')(?![\\w<])');if(re.test(h)){h=h.replace(re,`$1<button class="pn" data-p="${i}">$2</button>`);hit=true;break}}
+  if(!hit)extra.push(i)});
  return h+(extra.length?' '+extra.map(i=>`<button class="pn pn2" data-p="${i}">${esc(P(i)[2])}</button>`).join(' '):'');
 }
 function pressTab(m){const t=m==='read'?'book':(m==='plan'||m==='passport')?'today':m;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===t))}
@@ -1615,6 +1618,7 @@ function focusPlaces(ids,now){
  const key=ids.join(',');if(key===rFocus&&!now)return;rFocus=key;clearTimeout(rFocusT);
  rFocusT=setTimeout(()=>{
   rg.clearLayers();
+  ids.forEach(i=>drawShape(i,rg,true));
   ids.forEach(i=>{L.circleMarker(ll(i),{renderer:R.pts,pane:'pts',radius:13,color:css('--ink'),weight:2,fill:false,interactive:false}).addTo(rg);
    L.circleMarker(ll(i),{renderer:R.pts,pane:'pts',radius:7,color:css('--bg'),weight:2,fillColor:css('--acc'),fillOpacity:1,interactive:false}).bindTooltip(esc(P(i)[2]),{className:'lbl',permanent:true,direction:'right',offset:[12,0]}).addTo(rg)});
   if(ids.length===1)go(ll(ids[0]),Math.min(Math.max(map.getZoom(),7),10));else goBounds(ids.map(ll),{padding:[60,60],maxZoom:9});
@@ -1807,6 +1811,7 @@ function renderToday(fit){
  drawTrail(D.plan.length,animate);
  const ids=day.p;
  ids.forEach(i=>{const m=mk(i,{r:i===day.a?8:5}).addTo(fg);m.bindTooltip(esc(P(i)[2]),{className:i===day.a||ids.length<=8?'lbl':'lbl auto',direction:'right',offset:[8,0],permanent:i===day.a||ids.length<=8});m.on('click',()=>openPlace(i,true))});
+ ids.forEach(i=>{const sh=shapeOf(i);if(sh&&sh[0]==='l')drawShape(i,rg,false)});
  const db0=day.r[0][0],spts=ids.length?[]:drawSetting(db0);
  if(fit!==false){if(ids.length)goBounds(ids.slice(0,25).map(ll),{padding:[40,40],maxZoom:8});else if(spts.length)goBounds(spts,{padding:[60,60],maxZoom:7});else goBounds([[28,24],[38,46]],{padding:[10,10]})}
  fadePts();
@@ -1970,6 +1975,17 @@ document.addEventListener('click',e=>{const m=$('#eramenu');if(!m.hidden&&!e.tar
 map.on('zoomend',()=>map.getContainer().classList.toggle('zA',map.getZoom()<5));
 
 
+/* ---------- PLACE SHAPES (rivers and regions) ---------- */
+let SHP=null;
+function shapeOf(i){return SHP&&SHP[i]}
+function drawShape(i,group,strong){
+ const s=shapeOf(i);if(!s)return null;const line=s[0]==='l';
+ const st=line?{color:css('--acc'),weight:strong?4:2.2,opacity:strong?.9:.55,lineCap:'round',lineJoin:'round'}:{color:css('--acc'),weight:strong?2:1,opacity:strong?.8:.45,fillColor:css('--acc'),fillOpacity:strong?.1:.05,dashArray:strong?null:'4 4'};
+ return L.geoJSON(s[1],{pane:'routes',interactive:false,style:()=>st}).addTo(group);
+}
+function shapeBounds(i){const s=shapeOf(i);if(!s)return null;const b=L.geoJSON(s[1]).getBounds();return b.isValid()?b:null}
+const allNames=i=>[P(i)[2]].concat(P(i)[10]||[]);
+
 /* ---------- shell ---------- */
 function credit(){return `<p class="credit">Place identifications from the <a href="https://www.openbible.info/geo/" target="_blank" rel="noopener">OpenBible.info Bible Geocoding Data</a> (CC BY 4.0), drawn from over seventy atlases, dictionaries and commentaries. Scripture quotations from the Berean Standard Bible (public domain). Coastlines and rivers from Natural Earth. Historical boundaries from <a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria, Seshat Global History Databank</a> (CC BY 4.0); the twelve tribes are drawn from the town lists in Joshua 13–19.</p>`}
 function setMode(m,quiet){
@@ -1984,7 +2000,7 @@ function drawMode(){if(!D)return;if(S.mode==='today'){renderToday(false);return}
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b){S.j=null;S.step=-1;setMode(b.dataset.mode)}};
 const q=$('#q'),res=$('#results');
 q.oninput=()=>{const t=q.value.trim().toLowerCase();if(t.length<2){res.hidden=true;return}
- const hits=D.places.map((p,i)=>[p,i]).filter(([p])=>p[2].toLowerCase().startsWith(t)).sort((a,b)=>b[0][9].length-a[0][9].length).slice(0,8);
+ const hits=D.places.map((p,i)=>[p,i]).filter(([p])=>p[2].toLowerCase().startsWith(t)||(p[10]||[]).some(a=>a.toLowerCase().startsWith(t))).sort((a,b)=>b[0][9].length-a[0][9].length).slice(0,8);
  res.innerHTML=hits.length?hits.map(([p,i])=>`<button data-i="${i}">${esc(p[2])} <small>${esc(p[6])} · ${esc(refLabel(p[9][0]))}</small></button>`).join(''):'<button disabled>No matching place</button>';res.hidden=false};
 res.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;res.hidden=true;q.value='';q.blur();
  const i=+b.dataset.i,first=P(i)[9][0].split('.')[0];setMode('book',true);S.book=first;S.ch=0;renderBook(false);openPlace(i)};
@@ -2019,7 +2035,11 @@ Promise.all(['data.json','verses.json'].map(u=>fetch(u).then(r=>r.json()))).then
  D.places.forEach((p,i)=>p[9].forEach(vs=>{const b=vs.split('.')[0];((BYBOOK[b]=BYBOOK[b]||{})[i]=BYBOOK[b][i]||[]).push(vs)}));
  buildCH2P();applyKids();route();initSync();window.addEventListener('hashchange',()=>{if(location.hash.slice(1)!==lastHash)route()});
  return fetch('base.json').then(r=>r.json());
-}).then(b=>{BASE=b;buildBase();tryTiles();fetch('eras.json').then(r=>r.json()).then(e=>{EOV=e;ERA_CUR=undefined;syncEra()}).catch(()=>{});return fetch('photos.json').then(r=>r.json())}).then(ph=>{PH=ph;if(S.mode==='today'&&S.place==null){const st=panel.scrollTop;renderToday(false);panel.scrollTop=st}else if(S.place!=null&&lastHash.startsWith('place-'))openPlace(S.place,S.mode!=='book');else if(S.mode==='journey'&&JR&&S.step>=0)journeyPanel()}).catch(err=>{panel.innerHTML='<div class="empty">The atlas data could not be loaded. Please reload the page.</div>';console.error(err)});
+}).then(b=>{BASE=b;buildBase();tryTiles();fetch('eras.json').then(r=>r.json()).then(e=>{EOV=e;ERA_CUR=undefined;syncEra()}).catch(()=>{});fetch('shapes.json').then(r=>r.json()).then(x=>{SHP=x;
+  if(S.place!=null){drawShape(S.place,rg,true)}
+  else if(S.mode==='read'){const ids=(S.vp&&S.vp[S.rv])||[];if(ids.length){rFocus='';focusPlaces(ids,true)}}
+  else if(S.mode==='today'||S.mode==='book')drawMode();
+ }).catch(()=>{});return fetch('photos.json').then(r=>r.json())}).then(ph=>{PH=ph;if(S.mode==='today'&&S.place==null){const st=panel.scrollTop;renderToday(false);panel.scrollTop=st}else if(S.place!=null&&lastHash.startsWith('place-'))openPlace(S.place,S.mode!=='book');else if(S.mode==='journey'&&JR&&S.step>=0)journeyPanel()}).catch(err=>{panel.innerHTML='<div class="empty">The atlas data could not be loaded. Please reload the page.</div>';console.error(err)});
 }
 </script>
 </body>
