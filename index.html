@@ -699,7 +699,7 @@ LAYOUT: map fills the screen; a calm reading column beside it (desktop) or benea
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
-#app{display:grid;height:100dvh;grid-template-columns:380px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+#app{position:relative;display:grid;height:100dvh;grid-template-columns:var(--pw,380px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
 header{grid-column:1/-1;display:flex;gap:16px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg);z-index:5}
 h1{font:600 16px/1 Inter,sans-serif;margin:0;white-space:nowrap;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
 h1::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent)}
@@ -838,6 +838,54 @@ a:hover{text-decoration-color:var(--acc)}
  .list li button{min-height:48px}
 }
 @media(min-width:821px){.tabs svg{display:none}header{position:relative}}
+#splitter{position:absolute;top:63px;bottom:0;left:var(--pw,380px);width:14px;margin-left:-7px;z-index:1400;cursor:col-resize;touch-action:none;display:flex;align-items:center;justify-content:center;outline:none}
+#splitter>span{width:4px;height:44px;border-radius:2px;background:var(--border);opacity:.0;transition:opacity .2s,background .2s,height .2s}
+#splitter:hover>span,#splitter:focus-visible>span,.resizing #splitter>span{opacity:1;background:var(--acc);height:64px}
+#splitter::before{content:"";position:absolute;top:0;bottom:0;left:6px;width:2px;background:transparent;transition:background .2s}
+#splitter:hover::before,.resizing #splitter::before,#splitter:focus-visible::before{background:color-mix(in srgb,var(--acc) 55%,transparent)}
+#pwSizes{position:absolute;top:50%;left:50%;transform:translate(-50%,46px);display:flex;flex-direction:column;gap:4px;opacity:0;pointer-events:none;transition:opacity .2s}
+#splitter:hover #pwSizes,#splitter:focus-within #pwSizes{opacity:1;pointer-events:auto}
+#pwSizes button{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px #00000022}
+#pwSizes button:hover{border-color:var(--acc);color:var(--acc)}
+.resizing,.resizing *{cursor:col-resize!important;user-select:none!important}
+.resizing #map,.resizing .vmap{pointer-events:none}
+#pwOpen{display:none;position:absolute;left:0;top:50%;z-index:1400;transform:translateY(-50%);width:28px;height:64px;border:1px solid var(--line);border-left:0;border-radius:0 12px 12px 0;background:var(--bg);color:var(--ink);box-shadow:0 2px 10px #00000026;cursor:pointer;align-items:center;justify-content:center}
+.pw0 #pwOpen{display:flex}.pw0 #splitter{display:none}
+.pw0 #sheet{visibility:hidden;border:0}
+.pw0 #splitter{left:0;margin-left:0}
+.reader,.rv{max-width:72ch}
+.present #splitter,.present #pwOpen{display:none!important}
+@media(max-width:820px){#splitter,#pwOpen{display:none!important}.pw0 #sheet{visibility:visible}}
+
+#tour{position:fixed;inset:0;z-index:5000;background:#0b0d0e8c;display:grid;place-items:center;padding:16px;opacity:0;transition:opacity .25s}
+#tour.on{opacity:1}#tour[hidden]{display:none}
+.tbox{position:relative;width:min(440px,100%);background:var(--bg);border-radius:22px;box-shadow:0 30px 80px #00000055;overflow:hidden;transform:translateY(12px) scale(.98);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#tour.on .tbox{transform:none}
+.tx{position:absolute;top:12px;right:12px;z-index:2;border:0;background:var(--chip)}
+.ttrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.ttrack::-webkit-scrollbar{display:none}
+.tslide{flex:0 0 100%;scroll-snap-align:center;padding:40px 30px 10px;min-height:310px}
+.tic{width:68px;height:68px;border-radius:20px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 12%,var(--bg));color:var(--acc);margin-bottom:18px}
+.tslide h2{font-size:26px;margin:0 0 10px}
+.tslide p{font-size:16px;line-height:1.55;color:var(--mute);margin:0}
+.tslide .tv{margin-top:14px;font:italic 15px/1.5 "Source Serif 4",Georgia,serif;color:var(--ink)}
+.tfoot{display:flex;align-items:center;gap:8px;padding:14px 20px 20px}
+.tdots{flex:1;display:flex;gap:6px}
+.tdots i{width:7px;height:7px;border-radius:50%;background:var(--border);cursor:pointer;transition:all .25s}
+.tdots i.on{width:20px;border-radius:4px;background:var(--acc)}
+.hlist{display:grid;gap:6px}
+.hitem{border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg)}
+.hitem summary{cursor:pointer;list-style:none;font:500 15px Inter;padding:12px 0;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.hitem summary::-webkit-details-marker{display:none}
+.hitem summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s;margin-right:4px}
+.hitem[open] summary::after{transform:rotate(-135deg)}
+.hitem p{margin:0 0 10px;color:var(--mute);font-size:14px;line-height:1.55}
+.hitem .btn{margin-bottom:12px}
+#hTour{margin:6px 0 4px}
+.spot{position:relative;z-index:5;animation:spot 1.2s ease-out 3;border-radius:10px}
+@keyframes spot{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 70%,transparent),0 0 0 2px var(--acc)}100%{box-shadow:0 0 0 16px transparent,0 0 0 2px var(--acc)}}
+@media(prefers-reduced-motion:reduce){.spot{animation:none;outline:3px solid var(--acc);outline-offset:2px}}
+
 #pkBack[hidden]{display:none}
 .view{position:relative;min-width:0;min-height:0;height:100%}
 #map{position:absolute;inset:0}
@@ -1089,11 +1137,14 @@ aside{position:relative}
   <button class="icon" id="menuBtn" aria-label="Menu" aria-haspopup="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <div id="menu" hidden role="menu"></div>
  </header>
+ <div id="splitter" role="separator" aria-orientation="vertical" aria-label="Resize the reading panel. Drag, or use the arrow keys. Double-click to switch between normal and wide." aria-valuemin="0" tabindex="0"><span></span><div id="pwSizes" role="group" aria-label="Panel size"><button data-pw="map" title="Map only" aria-label="Map only"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button data-pw="def" title="Normal size" aria-label="Normal size"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button><button data-pw="read" title="Wide reading" aria-label="Wide reading"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+ <button id="pwOpen" aria-label="Show the reading panel" title="Show the reading panel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
  <section id="sheet"><button id="grip" aria-label="Resize panel"></button><div id="bpick" hidden role="dialog" aria-label="Choose a book and chapter"></div><aside id="panel" aria-live="polite"><p class="mute">Loading the atlas…</p></aside></section>
  <div id="lb" hidden role="dialog" aria-label="Photos"></div>
  <div id="pres" hidden aria-live="polite"></div>
  <div id="presbar" hidden><button class="icon" id="pPrev" aria-label="Previous">‹</button><button class="icon" id="pNext" aria-label="Next">›</button><button class="btn" id="pEnd">Exit</button></div>
  <div id="toast" hidden role="status"></div>
+ <div id="tour" hidden></div>
  <div class="mapwrap" data-n="1"><div class="view vmain"><div id="map" aria-label="Map"></div><div id="hud" hidden aria-live="polite"></div><div id="erachip"><button id="eraBtn" aria-haspopup="true"></button><div id="eramenu" hidden></div></div><div class="layers" id="layers" hidden></div></div></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
@@ -1812,7 +1863,8 @@ addEventListener('offline',()=>toast('You’re offline. Saved maps and chapters 
 addEventListener('online',()=>toast('Back online'));
 function menuHTML(){
  const ctl=canSW&&navigator.serviceWorker.controller;
- return `<button class="mi" id="mShare">${IC.share}<span>Share a link to this view</span></button>
+ return `<button class="mi" id="mHelp">${HELPI}<span>Help and tour</span></button>
+ <button class="mi" id="mShare">${IC.share}<span>Share a link to this view</span></button>
  <button class="mi" id="mPres"${S.mode==='game'?' disabled':''}>${IC.present}<span>Present on a screen</span></button>
  <label class="mi sw"><span>Kids mode<small>Bigger buttons and the Find it! game</small></span><input type="checkbox" id="kidsSw"${KIDS?' checked':''}></label>
  <div class="mi off"><span>Use offline<small id="offTxt">${ctl?'Maps, places and photos you open are saved on this device.':canSW?'Getting ready… reopen this menu in a moment.':'Works when the app is opened from your own website (like GitHub Pages) and added to your home screen.'}</small></span></div>
@@ -1821,6 +1873,7 @@ function menuHTML(){
 function toggleMenu(open){
  const m=$('#menu'),o=open??m.hidden;
  if(o){m.innerHTML=menuHTML();m.hidden=false;requestAnimationFrame(()=>m.classList.add('on'));
+  $('#mHelp').onclick=()=>{toggleMenu(false);setMode('help')};
   $('#mShare').onclick=()=>{toggleMenu(false);shareView()};
   $('#mPres').onclick=()=>{toggleMenu(false);presStart()};
   $('#kidsSw').onchange=e=>{KIDS=e.target.checked;try{localStorage.setItem('eote-kids',KIDS?'1':'0')}catch(_){}applyKids();if(KIDS&&S.mode==='history')setMode('game');else if(!KIDS&&S.mode==='game')setMode('book');toast(KIDS?'Kids mode on':'Kids mode off')};
@@ -1913,10 +1966,11 @@ function renderToday(fit){
  <button class="card pass" id="toPass"><span><b>Your passport</b><span class="small mute">${st.toLocaleString()} of ${tot.toLocaleString()} places stamped</span></span><span class="meter sm"><i style="width:${st/tot*100}%"></i></span></button>
  <div class="row" style="margin-top:12px"><button class="btn" id="toPlan">See the whole plan</button>${d>0&&!dayDone(d)?'':''}</div>
  <p class="small mute" style="margin-top:16px">Missed a day? Nothing is lost. The plan simply waits for you where you left off.</p>
+ <button class="btn ghost sm" id="toHelp">${HELPI}<span>New here? Take the tour</span></button>
  ${credit()}`;
  wirePhotos();
  $('#startRead').onclick=()=>{const k=keys.find(x=>!isRead(x))||keys[0];const [b,c]=k.split('.');S.planDay=d;openRead(b,+c,0)};
- $('#toPass').onclick=()=>setMode('passport');$('#toPlan').onclick=()=>setMode('plan');
+ $('#toPass').onclick=()=>setMode('passport');$('#toHelp').onclick=()=>showTour(0);$('#toPlan').onclick=()=>setMode('plan');
  panel.querySelectorAll('[data-place]').forEach(x=>x.onclick=()=>openPlace(+x.dataset.place,true));
  enter();
 }
@@ -2237,6 +2291,119 @@ function scheduleMirror(){if(!VIEWS.length)return;clearTimeout(mirrorT);mirrorT=
 setInterval(()=>{if(VIEWS.length&&anim===0)scheduleMirror()},4000);
 
 
+/* ---------- HELP and WELCOME TOUR ---------- */
+const HELPI='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>';
+const TI=(d)=>`<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const TOUR=[
+ {i:TI('<circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/>'),t:'Welcome to Every Place',p:'Every place in Scripture, on a real map. Explore where the Bible happened, follow the great journeys, and read it all in order.',v:'“I have given you every place where the sole of your foot will tread.” Joshua 1:3'},
+ {i:TI('<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),t:'A few chapters a day',p:'Today gives you a short reading in the order events happened, with its places on the map. Mark it read and the places are stamped in your passport. Miss a day and the plan simply waits.'},
+ {i:TI('<path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/>'),t:'Read with the map',p:'In Books, tap the book name to jump anywhere, or type a reference like John 3. While you read, underlined names are places and the map follows along.'},
+ {i:TI('<circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="6" r="2.2"/><path d="M7 17.5c5-1 3-6.5 7-8.5 1.5-.8 2.6-1.4 3.2-2"/>'),t:'Follow the journeys',p:'Thirty journeys, from Abraham to Paul’s voyage to Rome. Step through each stop with the verse, photos, and how far they traveled.'},
+ {i:TI('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>'),t:'See the gospel spread',p:'Press play in Spread to watch the church grow from Jerusalem to the ends of the earth.'},
+ {i:TI('<path d="M4 7h16M4 12h16M4 17h16"/>'),t:'Make it yours',p:'Use the era button on the map to show the borders of each period. The menu has kids mode, presenting, sharing and offline use. Help is always in the menu.'}
+];
+let TOURK=0;
+function showTour(k=0){
+ TOURK=k;const el=$('#tour');el.hidden=false;
+ el.innerHTML=`<div class="tbox" role="dialog" aria-modal="true" aria-label="Welcome tour"><button class="icon sm tx" id="tSkip" aria-label="Close the tour">×</button>
+ <div class="ttrack" id="tTrack">${TOUR.map((s,i)=>`<section class="tslide" aria-label="Step ${i+1} of ${TOUR.length}"><div class="tic">${s.i}</div><h2>${s.t}</h2><p>${s.p}</p>${s.v?`<p class="tv">${s.v}</p>`:''}</section>`).join('')}</div>
+ <div class="tfoot"><div class="tdots">${TOUR.map((_,i)=>`<i data-d="${i}"></i>`).join('')}</div><button class="btn" id="tBack">Back</button><button class="btn primary" id="tNext">Next</button></div></div>`;
+ requestAnimationFrame(()=>el.classList.add('on'));
+ const tr=$('#tTrack');
+ const go=i=>{TOURK=Math.max(0,Math.min(TOUR.length-1,i));tr.scrollTo({left:TOURK*tr.clientWidth,behavior:RM?'auto':'smooth'});sync()};
+ const sync=()=>{el.querySelectorAll('.tdots i').forEach((d,i)=>d.classList.toggle('on',i===TOURK));$('#tBack').style.visibility=TOURK?'visible':'hidden';$('#tNext').textContent=TOURK===TOUR.length-1?'Get started':'Next'};
+ tr.addEventListener('scroll',()=>{const k=Math.round(tr.scrollLeft/tr.clientWidth);if(k!==TOURK){TOURK=k;sync()}},{passive:true});
+ $('#tNext').onclick=()=>TOURK===TOUR.length-1?endTour():go(TOURK+1);
+ $('#tBack').onclick=()=>go(TOURK-1);$('#tSkip').onclick=endTour;
+ el.querySelectorAll('.tdots i').forEach(d=>d.onclick=()=>go(+d.dataset.d));
+ el.onkeydown=e=>{if(e.key==='ArrowRight')go(TOURK+1);if(e.key==='ArrowLeft')go(TOURK-1);if(e.key==='Escape')endTour()};
+ requestAnimationFrame(()=>{tr.scrollLeft=k*tr.clientWidth;sync();$('#tNext').focus()});
+}
+function endTour(){try{localStorage.setItem('eote-welcomed','1')}catch(e){}const el=$('#tour');el.classList.remove('on');setTimeout(()=>{el.hidden=true;el.innerHTML=''},250)}
+/* point at a control on screen */
+function spot(sel,tries=0){
+ const el=typeof sel==='string'?document.querySelector(sel):sel;
+ if(!el||!el.offsetParent){if(tries<12)setTimeout(()=>spot(sel,tries+1),150);return}
+ if(panel.contains(el)){if(isM()&&SH==='peek')setSheet('half');const r=el.getBoundingClientRect(),pr=panel.getBoundingClientRect();if(r.top<pr.top+60||r.bottom>pr.bottom-40)panel.scrollTo({top:panel.scrollTop+r.top-pr.top-120,behavior:RM?'auto':'smooth'})}
+ el.classList.remove('spot');void el.offsetWidth;el.classList.add('spot');setTimeout(()=>el.classList.remove('spot'),3600);
+}
+const HELP=[
+ ['Getting started',[
+  ['Your daily reading','Open Today and tap the big button to read. When you finish a chapter, tap “Mark as read” at the bottom. Its places are stamped in your passport.',()=>{setMode('today');spot('#startRead')}],
+  ['Your passport and plan','From Today, open Your passport to see every place you’ve read about, or See the whole plan to jump to any of the 365 days.',()=>{setMode('today');spot('#toPass')}],
+  ['Replay the welcome tour','A quick six-step introduction to the app.',()=>showTour(0)]]],
+ ['Reading the Bible',[
+  ['Go to any book or chapter','Tap the book name at the top of Books (for example “Genesis ⌄”). Pick a book, then a chapter. You can also type a reference like John 3 or Acts 16:9.',()=>{setMode('book');spot('#bkp')}],
+  ['Read along with the map','Tap Read chapter. Underlined names are places: tap one to see it on the map, and tap it again for photos and every verse that names it.',()=>{openRead('Acts',16,0);spot('.rv .pn')}],
+  ['Move between chapters','Use ‹ and › beside the book name, or the row of chapter numbers. The arrows carry on into the next book.',()=>{openRead(S.rb||'Gen',S.rc||1,0);spot('#rnc')}],
+  ['Who wrote each book','Open a book in Books to see where it was written and who first received it, with the verses that say so.',()=>{S.book='Phil';S.ch=0;setMode('book');spot('.setting')}]]],
+ ['The map',[
+  ['Borders for each era','The era button on the map shows the kingdoms and empires of that period. “Match what I’m reading” changes them automatically.',()=>{if(S.mode==='history')setMode('book');spot('#eraBtn')}],
+  ['Atlas or satellite','Switch the map style with Atlas and Satellite. Satellite works on the website, but not inside Claude’s preview.',()=>spot('#layers .seg')],
+  ['Compare maps side by side','On a computer, tap Add map to open up to four maps that move together, each with its own era and style.',()=>{if(isM())toast('Side-by-side maps are available on a computer.');else spot('#addView')}],
+  ['Rivers and regions','Open a river like the Jordan or a region like Galilee to see its full outline on the map.',()=>{const i=D.places.findIndex(p=>p[1]==='jordan');if(i>=0){setMode('book',true);S.book='Josh';openPlace(i,true)}}]]],
+ ['Journeys and history',[
+  ['Follow a journey','Open Journeys, choose one, and press › to travel stop by stop with the verse, photos, distance and walking time.',()=>{S.j='paul2';S.step=-1;setMode('journey');spot('#ns')}],
+  ['Watch the gospel spread','In Spread, press play. Use the arrows to step through events, or change the speed.',()=>{setMode('history');spot('#pl')}]]],
+ ['Teaching and sharing',[
+  ['Present on a screen','Open a journey or a chapter and tap the screen icon. Use a clicker or the arrow keys to move, and Esc to exit.',()=>{S.j='paul1';S.step=-1;setMode('journey');spot('[data-present]')}],
+  ['Share a link','The share icon copies a link to exactly what you’re looking at, down to a verse or a journey stop.',()=>spot('.share')],
+  ['Kids mode','Turn it on in the menu for bigger buttons and the Find it! game, where children guess where Bible places are.',()=>{toggleMenu(true);setTimeout(()=>spot('#kidsSw'),250)}]]],
+ ['Using it anywhere',[
+  ['Add it to your home screen','On iPhone, open the website in Safari, tap the Share button, then Add to Home Screen. On Android, open Chrome’s menu and tap Install app or Add to Home screen.',null],
+  ['Use it offline','Once added to your home screen, maps, places and the chapters you’ve opened work without signal. The menu has a button to save the whole Bible.',()=>{toggleMenu(true);setTimeout(()=>spot('.mi.off'),250)}],
+  ['Your progress','Inside Claude, your reading progress is saved to your account. On the website it is saved on that device.',null]]],
+ ['About the information',[
+  ['Where the places come from','Locations come from OpenBible.info, which draws on more than seventy atlases and dictionaries. Each place says how certain its location is: well established, likely or uncertain.',null],
+  ['The Bible text','Scripture is the Berean Standard Bible, which is in the public domain. Place names follow its spelling, and other names it uses are listed on each place.',null],
+  ['Borders and history','Empire borders come from the Cliopatria dataset (Seshat Global History Databank). The twelve tribes are drawn from the town lists in Joshua 13–19. All borders are approximate.',null]]]
+];
+function renderHelp(){
+ setHash('help');stopAnim();fg.clearLayers();rg.clearLayers();S.place=null;
+ panel.innerHTML=`<div class="row between"><h2>Help</h2>${tools(false)}</div>
+ <p class="mute small">Tap “Show me” to see where each thing is in the app.</p>
+ <button class="btn primary" id="hTour">${HELPI}<span>Take the welcome tour</span></button>
+ ${HELP.map(([g,items],gi)=>`<h3>${g}</h3><div class="hlist">${items.map(([t,d,f],k)=>`<details class="hitem"${gi===0&&k===0?' open':''}><summary>${t}</summary><p>${d}</p>${f?`<button class="btn sm" data-h="${gi}-${k}">Show me ›</button>`:''}</details>`).join('')}</div>`).join('')}
+ <p class="small mute" style="margin-top:20px">Questions or ideas? Email <a href="mailto:kbcapps@keyportbible.org">kbcapps@keyportbible.org</a>.</p>
+ ${credit()}`;
+ $('#hTour').onclick=()=>showTour(0);
+ panel.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const [g,k]=b.dataset.h.split('-').map(Number);HELP[g][1][k][2]()});
+ enter();
+}
+
+
+/* ---------- RESIZABLE READING PANEL (desktop) ---------- */
+const PW_MIN=300,PW_DEF=380;let PW=PW_DEF,PW_LAST=PW_DEF;
+try{const r=localStorage.getItem('eote-pw'),v=+r;if(r!==null&&r!==''&&(v===0||v>=PW_MIN))PW=v;const l=+localStorage.getItem('eote-pwl');if(l>=PW_MIN)PW_LAST=l}catch(e){}
+const pwMax=()=>Math.max(PW_MIN,innerWidth-360);
+let pwRaf=0;
+function resizeMaps(){cancelAnimationFrame(pwRaf);pwRaf=requestAnimationFrame(()=>{map.invalidateSize({animate:false});try{VIEWS.forEach(v=>v.m.invalidateSize({animate:false}))}catch(e){}})}
+function applyPW(save){
+ const w=PW===0?0:Math.min(Math.max(PW,PW_MIN),pwMax());
+ document.documentElement.style.setProperty('--pw',w+'px');
+ document.documentElement.classList.toggle('pw0',w===0);
+ const sp=$('#splitter');sp.setAttribute('aria-valuenow',w);sp.setAttribute('aria-valuemax',pwMax());
+ resizeMaps();
+ if(save)try{localStorage.setItem('eote-pw',PW);if(PW)localStorage.setItem('eote-pwl',PW)}catch(e){}
+}
+{
+ const sp=$('#splitter');let dragging=false;
+ sp.addEventListener('pointerdown',e=>{if(isM()||e.target.closest('#pwSizes'))return;dragging=true;sp.setPointerCapture(e.pointerId);document.documentElement.classList.add('resizing');e.preventDefault()});
+ sp.addEventListener('pointermove',e=>{if(!dragging)return;let x=e.clientX;PW=x<PW_MIN-80?0:Math.max(PW_MIN,Math.min(x,pwMax()));applyPW(false)});
+ const end=()=>{if(!dragging)return;dragging=false;document.documentElement.classList.remove('resizing');if(PW)PW_LAST=PW;applyPW(true);if(PW===0)toast('Reading panel hidden. Use the button at the left edge of the map to bring it back.')};
+ sp.addEventListener('pointerup',end);sp.addEventListener('pointercancel',end);
+ sp.addEventListener('dblclick',e=>{if(e.target.closest('#pwSizes'))return;PW=PW===PW_DEF?Math.round(innerWidth*.5):PW_DEF;PW_LAST=PW;applyPW(true)});
+ sp.addEventListener('keydown',e=>{if(e.target.closest('#pwSizes')&&(e.key==='Enter'||e.key===' '))return;const step=e.shiftKey?96:32;
+  if(e.key==='ArrowLeft'){PW=PW===0?0:(PW-step<PW_MIN?0:PW-step)}else if(e.key==='ArrowRight'){PW=PW===0?PW_MIN:Math.min(PW+step,pwMax())}else if(e.key==='Home'){PW=0}else if(e.key==='End'){PW=pwMax()}else if(e.key==='Enter'){PW=PW_DEF}else return;
+  e.preventDefault();if(PW)PW_LAST=PW;applyPW(true)});
+ $('#pwOpen').onclick=()=>{PW=PW_LAST||PW_DEF;applyPW(true);$('#splitter').focus()};
+ const sizes=$('#pwSizes');
+ sizes.onclick=e=>{const b=e.target.closest('[data-pw]');if(!b)return;const v=b.dataset.pw;PW=v==='map'?0:v==='read'?Math.round(innerWidth*.55):PW_DEF;if(PW)PW_LAST=PW;applyPW(true)};
+ addEventListener('resize',()=>applyPW(false));
+ applyPW(false);
+}
+
+
 /* ---------- shell ---------- */
 function credit(){return `<p class="credit">Place identifications from the <a href="https://www.openbible.info/geo/" target="_blank" rel="noopener">OpenBible.info Bible Geocoding Data</a> (CC BY 4.0), drawn from over seventy atlases, dictionaries and commentaries. Scripture quotations from the Berean Standard Bible (public domain). Coastlines and rivers from Natural Earth. Historical boundaries from <a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria, Seshat Global History Databank</a> (CC BY 4.0); the twelve tribes are drawn from the town lists in Joshua 13–19.</p>`}
 function setMode(m,quiet){
@@ -2244,7 +2411,7 @@ function setMode(m,quiet){
  S.mode=m;stop();stopAnim();{const h=$('#hud');h.classList.remove('on');h.hidden=true}if(!PRES)setSheet('half');panel.scrollTop=0;panel.classList.remove('reading');pressTab(m);zoomLayers();
  if(quiet)return;
  S.planDay=null;
- if(m==='today')renderToday(true);else if(m==='plan')renderPlan();else if(m==='passport')renderPassport(true);else if(m==='book')renderBook(true);else if(m==='journey')renderJourney(true);else if(m==='game'){G=null;renderGame()}else renderHistory(true);
+ if(m==='help')renderHelp();else if(m==='today')renderToday(true);else if(m==='plan')renderPlan();else if(m==='passport')renderPassport(true);else if(m==='book')renderBook(true);else if(m==='journey')renderJourney(true);else if(m==='game'){G=null;renderGame()}else renderHistory(true);
  panel.scrollTop=0;
 }
 function drawMode(){if(!D)return;if(S.mode==='today'){renderToday(false);return}if(S.mode==='passport'){renderPassport(false);return}if(S.mode==='plan')return;if(S.place!=null&&S.mode==='book')return;if(S.mode==='read'){if(BSB[S.rb])renderRead(BSB[S.rb],S.rv);return}if(S.mode==='game')return;if(S.mode==='history'&&S.ev!=null){openEvent(S.ev);return}JR=null;S.mode==='book'?renderBook(false):S.mode==='journey'?renderJourney(false):renderHistory(false)}
@@ -2273,6 +2440,7 @@ function route(){
  else if(h==='game'&&KIDS)setMode('game');
  else if(h==='plan')setMode('plan');
  else if(h==='passport')setMode('passport');
+ else if(h==='help')setMode('help');
  else setMode('today');
 }
 const mq=matchMedia('(prefers-color-scheme: dark)');
@@ -2284,7 +2452,8 @@ Promise.all(['data.json','verses.json'].map(u=>fetch(u).then(r=>r.json()))).then
  D=d;V=v;
  D.books.forEach((b,k)=>{BK[b[0]]=b;BOOKIDX[b[0]]=k});
  D.places.forEach((p,i)=>p[9].forEach(vs=>{const b=vs.split('.')[0];((BYBOOK[b]=BYBOOK[b]||{})[i]=BYBOOK[b][i]||[]).push(vs)}));
- buildCH2P();applyKids();route();initSync();window.addEventListener('hashchange',()=>{if(location.hash.slice(1)!==lastHash)route()});
+ buildCH2P();applyKids();route();initSync();
+ {let seen=false;try{seen=localStorage.getItem('eote-welcomed')==='1'}catch(e){seen=true}if(!seen&&!location.hash.slice(1).match(/^(read|journey-|place|event|book-)/))setTimeout(()=>showTour(0),700)}window.addEventListener('hashchange',()=>{if(location.hash.slice(1)!==lastHash)route()});
  return fetch('base.json').then(r=>r.json());
 }).then(b=>{BASE=b;buildBase();fetch('eras.json').then(r=>r.json()).then(e=>{EOV=e;ERA_CUR=undefined;syncEra()}).catch(()=>{});fetch('shapes.json').then(r=>r.json()).then(x=>{SHP=x;
   if(S.place!=null){drawShape(S.place,rg,true)}
