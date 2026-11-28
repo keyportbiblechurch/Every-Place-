@@ -13,9 +13,9 @@ Every Place gathers the work of scholars, mapmakers and photographers and puts i
 - **World Imagery**: Esri, Maxar, Earthstar Geographics, and the GIS User Community. Esri terms of use. Shown only in Satellite view.
 
 ## Dictionaries
-- **Easton's Bible Dictionary**: M. G. Easton, *Illustrated Bible Dictionary*, 3rd ed. (London: T. Nelson & Sons, 1897). Public domain. Digital text from [Theographic Bible Metadata](https://github.com/robertrouse/theographic-bible-metadata) by Robert Rouse.
+- **Tyndale Open Bible Dictionary**: © 2023 Tyndale House Publishers (release 1.6), from the *Tyndale Bible Dictionary* edited by Walter A. Elwell and Philip W. Comfort. Licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Adapted from Tyndale Open Bible Dictionary; the original work by Tyndale House Publishers is available for free at [tyndaleopenresources.com](https://tyndaleopenresources.com/). Changes: converted to HTML, cross-reference entries resolved to their main articles, maps, pictures and charts omitted; wording unchanged. Digital copy from [One Blue Thread](https://github.com/sbrn3/one-blue-thread), checked against the official release. The converted files (`tyn-*.json`) are shared under the same license.
 - **International Standard Bible Encyclopedia**: James Orr, general editor (Chicago: Howard-Severance, 1915). Public domain. Digital text from the CrossWire SWORD ISBE module, via [Bible Resources ISBE](https://github.com/icfmp/Bible-Resources-ISBE).
-- **Hitchcock's Bible Names**: Roswell D. Hitchcock, *An Interpreting Dictionary of Scripture Proper Names* (New York: A. J. Johnson, 1869). Public domain text. Data from [BibleData](https://github.com/BradyStephenson/bible-data) by Brady Stephenson, CC BY 4.0.
+- **STEPBible Data**: data created by [STEPBible.org](https://github.com/STEPBible/STEPBible-Data) based on work at Tyndale House, Cambridge. CC BY 4.0. Used for the Hebrew or Greek form of each place name (TIPNR) and its meaning (TBESH and TBESG, which abridge Brown-Driver-Briggs). Changes: the relevant fields were extracted and matched to places.
 
 ## Photos
 - **[Wikimedia Commons](https://commons.wikimedia.org/)** contributors. Each photo's photographer and license are shown in the app when the photo is opened, with a link to its Commons page.

@@ -777,6 +777,9 @@ a:hover{text-decoration-color:var(--acc)}
 .srci p{margin:2px 0}.srct{font-weight:600;font-size:15px}.srct a{color:var(--ink)}
 .srcb{display:inline-block;font:500 11px/1.6 Inter,sans-serif;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:0 8px;margin-left:4px;vertical-align:2px}
 .phcred{font-size:12px;color:var(--mute);margin:6px 0 0}
+.orig{font-family:"SBL Hebrew","Ezra SIL","Noto Serif Hebrew","Times New Roman",serif;font-size:18px;unicode-bidi:isolate}
+.dtext h4{font:600 15px/1.35 Inter,sans-serif;margin:18px 0 6px}.dtext .toc{font:13px/1.5 Inter,sans-serif;color:var(--mute);margin:0 0 2px}
+.wcred{font-size:11px;color:var(--mute);margin-top:16px}
 .pfacts{font-size:14px;line-height:1.5;margin:12px 0 0}.pfacts p{margin:4px 0}.pfacts a{color:var(--mute)}
 #pmean i{font-family:"Source Serif 4",Georgia,serif;font-size:16px}
 .ptabs{display:flex;gap:4px;margin:20px 0 4px;border-bottom:1px solid var(--line)}
@@ -1412,7 +1415,7 @@ function openPlace(i,fromSearch){
  ${others.length?`<h3>${inBook.length?'Also named in':'Books'}</h3><div class="row">${others.map(b=>`<button class="btn" data-b="${b[0]}">${esc(b[1])} · ${groups[b[0]].length}</button>`).join('')}</div>`:''}
  </div>
  <div id="ptD" hidden></div>
- ${credit(['Photos: Wikimedia Commons contributors (tap a photo for its credit)','Dictionaries: Easton’s (1897), ISBE (1915), Hitchcock’s Bible Names (1869), all public domain; Hitchcock data from BibleData (CC BY 4.0)'])}`;
+ ${credit(['Photos: Wikimedia Commons contributors (tap a photo for its credit)','Dictionary: Tyndale Open Bible Dictionary © 2023 Tyndale House Publishers, CC BY-SA 4.0, converted to web format','Encyclopedia: ISBE (1915), public domain','Hebrew and Greek names: STEPBible.org, Tyndale House Cambridge (CC BY 4.0)'])}`;
  panel.scrollTop=0;wirePhotos();enter();fillDict(i);
  $('#back').onclick=()=>{rg.clearLayers();S.place=null;S.mode==='today'?renderToday(false):S.mode==='plan'?renderPlan():S.mode==='passport'?renderPassport(false):S.mode==='book'?renderBook(false):S.mode==='read'?openRead(S.rb,S.rc,S.rv):S.mode==='journey'?renderJourney(false):S.mode==='game'?renderGame():renderHistory(false)};
  if($('#more'))$('#more').onclick=e=>{$('#vv').innerHTML=show.map(verseHTML).join('');e.target.remove()};
@@ -1423,25 +1426,32 @@ function openPlace(i,fromSearch){
 let DICT=null,DICTP=null;const ISBE={};
 function loadDict(){if(DICT)return Promise.resolve(DICT);if(!DICTP)DICTP=fetch('dict.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>DICT=j).catch(e=>{DICTP=null;throw e});return DICTP}
 function loadIsbe(slug){const k=slug[0];if(ISBE[k])return Promise.resolve(ISBE[k]);return fetch('isbe-'+k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>ISBE[k]=j)}
-const DICTNOTE='These works are over a century old, so some details have changed since.';
+const TYNS={};
+function loadTyn(slug){const k=slug[0];if(TYNS[k])return Promise.resolve(TYNS[k]);return fetch('tyn-'+k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>TYNS[k]=j)}
+function nameHTML(m){if(!m)return '';const heb=/[\u0590-\u05FF]/.test(m[1]);const w=m[1].split(',')[0].trim();
+ return `${heb?'Hebrew':'Greek'} <span class="orig" lang="${heb?'he':'grc'}" dir="${heb?'rtl':'ltr'}">${esc(w)}</span> <span class="mute">(${esc(m[2].split(',')[0].trim())})</span>${m[3]?`, “${esc(m[3])}”`:''}`}
+const DICTNOTE='Written in 1915, so some archaeology and identifications have changed since.';
 const WINI='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg>';
-const sameName=(h,n)=>h.toLowerCase().replace(/[^a-z]/g,'')===n.toLowerCase().replace(/[^a-z]/g,'');
+const sameName=(h,n)=>{const f=x=>x.toLowerCase().replace(/\s*\(.*?\)/g,'').split(',')[0].replace(/[^a-z]/g,'');return f(h)===f(n)||f(h).startsWith(f(n))};
 /* Dictionary body, shared by the place tab and reading windows */
 function dictHTML(i,r,win){
  const p=P(i);let h='';
- if(r.e)h+=`<section class="dsec"><div class="dsrc">Easton’s Bible Dictionary <span>1897</span>${r.e.some(x=>!sameName(x[0],p[2]))?`<em>“${esc(r.e[0][0])}”</em>`:''}</div><div class="dtext">${r.e.map(x=>`<div class="dsense">${x[1]}</div>`).join('')}</div></section>`;
+ if(r.t)h+=`<section class="dsec"><div class="dsrc">Tyndale Open Bible Dictionary <span>2023</span>${!sameName(r.t[0],p[2])?`<em>“${esc(r.t[0])}”</em>`:''}</div><div class="dtext" data-tyn="${i}"><p class="mute">Opening…</p></div></section>`;
  if(r.i){const mins=Math.max(1,Math.round(r.i[1]/230));
   h+=`<section class="dsec"><div class="dsrc">International Standard Bible Encyclopedia <span>1915</span></div>
-  <p class="dlead">The full article on <b>${esc(r.i[0])}</b>: geography, history and archaeology as known in 1915. About ${mins} min to read.</p>
-  <div class="row"><button class="btn" data-isbe="${i}">Read the article</button>${win?'':`<button class="btn ghost winBtn" data-win="${i}" data-src="i">${WINI}<span>Open in a window</span></button>`}</div></section>`}
- return h+`<p class="dnote">${DICTNOTE}</p>`;
+  <p class="dlead">The classic long article on <b>${esc(r.i[0])}</b>, with geography and history as known in 1915. About ${mins} min to read.</p>
+  <div class="row"><button class="btn" data-isbe="${i}">Read the article</button>${win?'':`<button class="btn ghost winBtn" data-win="${i}" data-src="i">${WINI}<span>Open in a window</span></button>`}</div><p class="dnote">${DICTNOTE}</p></section>`}
+ return h;
 }
+function fillTyn(root,i){const p=P(i);const el=root.querySelector('[data-tyn]');if(!el)return;
+ loadTyn(p[1]).then(sh=>{const a=sh[p[1]];el.innerHTML=a?a[1]:'<p class="mute">Not available.</p>'}).catch(()=>{el.innerHTML='<p class="mute">Couldn’t load this entry. Check your connection; once opened, it stays available offline.</p>'})}
 function fillDict(i){
  const p=P(i);loadDict().then(D2=>{
   if(S.place!==i||!$('#ptD'))return;const r=D2[p[1]];if(!r)return;
-  if(r.h){const m=$('#pmean');m.innerHTML=`${sameName(r.h[0],p[2])?'The name':'<b>'+esc(r.h[0])+'</b>'} means <i>${esc(r.h[1])}</i>.`;m.hidden=false}
-  if(!r.e&&!r.i)return;
-  $('#ptD').innerHTML=`<div class="dtools"><span class="small mute">From the classic Bible dictionaries</span><button class="btn ghost sm winBtn" data-win="${i}" data-src="e">${WINI}<span>Open in a window</span></button></div>`+dictHTML(i,r,false);
+  if(r.m){const m=$('#pmean');m.innerHTML=nameHTML(r.m);m.hidden=false}
+  if(!r.t&&!r.i)return;
+  $('#ptD').innerHTML=`<div class="dtools"><span class="small mute">From Bible dictionaries</span><button class="btn ghost sm winBtn" data-win="${i}" data-src="${r.t?'t':'i'}">${WINI}<span>Open in a window</span></button></div>`+dictHTML(i,r,false);
+  fillTyn($('#ptD'),i);
   const tabs=$('#ptabs');tabs.hidden=false;
   const set=t=>{S.ptab=t;tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.pt===t));$('#ptV').hidden=t!=='v';$('#ptD').hidden=t!=='d'};
   tabs.onclick=e=>{const b=e.target.closest('[data-pt]');if(b)set(b.dataset.pt)};
@@ -1466,19 +1476,19 @@ function openWin(i,src){
  const ex=WINS.find(w=>w.i===i);if(ex){winShow(ex,src);ex.el.animate&&!RM&&ex.el.animate([{opacity:.4},{opacity:1}],{duration:300});return}
  if(paneCount()>=3){toast('Close a map or window first. Up to four panes fit side by side.');return}
  const el=document.createElement('div');el.className='view vx vwin';
- el.innerHTML=`<div class="wbar"><b class="wt">${esc(p[2])}</b><div class="seg wseg">${r.e?'<button data-ws="e">Easton’s</button>':''}${r.i?'<button data-ws="i">ISBE</button>':''}</div><button class="icon sm wgo" title="Show on the map" aria-label="Show ${esc(p[2])} on the map"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></button><button class="icon sm vclose" aria-label="Close window">×</button></div><div class="wbody"></div>`;
+ el.innerHTML=`<div class="wbar"><b class="wt">${esc(p[2])}</b><div class="seg wseg">${r.t?'<button data-ws="t">Tyndale</button>':''}${r.i?'<button data-ws="i">ISBE</button>':''}</div><button class="icon sm wgo" title="Show on the map" aria-label="Show ${esc(p[2])} on the map"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></button><button class="icon sm vclose" aria-label="Close window">×</button></div><div class="wbody"></div>`;
  $('.mapwrap').appendChild(el);
  const W={el,i,src:null};WINS.push(W);layoutViews();
  el.querySelector('.wseg').onclick=e=>{const b=e.target.closest('[data-ws]');if(b)winShow(W,b.dataset.ws)};
  el.querySelector('.vclose').onclick=()=>{WINS.splice(WINS.indexOf(W),1);el.remove();layoutViews()};
  el.querySelector('.wgo').onclick=()=>{S.ptab=S.ptab||'v';openPlace(i,true)};
- winShow(W,src==='i'&&r.i?'i':r.e?'e':'i');
+ winShow(W,src==='i'&&r.i?'i':r.t?'t':'i');
  if(!RM)el.animate([{opacity:0},{opacity:1}],{duration:300});
 }
 function winShow(W,src){
  const p=P(W.i),r=DICT[p[1]],body=W.el.querySelector('.wbody');W.src=src;
  W.el.querySelectorAll('[data-ws]').forEach(b=>b.classList.toggle('on',b.dataset.ws===src));
- if(src==='e'){body.innerHTML=`<p class="wsrc">Easton’s Bible Dictionary, 1897${r.h?` · The name means <i>${esc(r.h[1])}</i>`:''}</p><div class="dtext">${r.e.map(x=>`<div class="dsense">${x[1]}</div>`).join('')}</div><p class="dnote">${DICTNOTE}</p>`;body.scrollTop=0;return}
+ if(src==='t'){body.innerHTML=`<p class="wsrc">Tyndale Open Bible Dictionary${!sameName(r.t[0],p[2])?` · “${esc(r.t[0])}”`:''}${r.m?`<br>${nameHTML(r.m)}`:''}</p><div class="dtext" data-tyn="${W.i}"><p class="mute">Opening…</p></div><p class="wcred">© Tyndale House Publishers, CC BY-SA 4.0</p>`;body.scrollTop=0;fillTyn(body,W.i);return}
  body.innerHTML=`<p class="wsrc">International Standard Bible Encyclopedia, 1915 · “${esc(r.i[0])}”</p><div class="isbe"><p class="mute">Opening the article…</p></div>`;body.scrollTop=0;
  loadIsbe(p[1]).then(sh=>{if(W.src!=='i')return;const a=sh[p[1]];body.querySelector('.isbe').innerHTML=a?a[1]:'<p class="mute">This article isn’t available.</p>';body.insertAdjacentHTML('beforeend',`<p class="dnote">${DICTNOTE}</p>`)}).catch(()=>{body.querySelector('.isbe').innerHTML='<p class="mute">Couldn’t load the article. Check your connection.</p>'});
 }
@@ -2008,7 +2018,7 @@ function toggleMenu(open){
   if($('#saveAll'))$('#saveAll').onclick=async e=>{const b=e.target;b.disabled=true;let n=0;
    for(const x of D.books){try{await fetch('bsb-'+x[0]+'.json')}catch(_){}n++;b.textContent=`Saving… ${n} of 66 books`}
    b.textContent='Saving the dictionaries…';
-   try{await fetch('dict.json');for(const k of 'abcdefghijklmnoprstuvwyz')await fetch('isbe-'+k+'.json').catch(()=>{})}catch(_){}
+   try{await fetch('dict.json');for(const k of 'abcdefghijklmnoprstuvwyz'){await fetch('isbe-'+k+'.json').catch(()=>{});await fetch('tyn-'+k+'.json').catch(()=>{})}}catch(_){}
    b.textContent='The whole Bible and dictionaries are saved on this device'};
  }else{m.classList.remove('on');setTimeout(()=>m.hidden=true,180)}
 }
@@ -2487,7 +2497,7 @@ const HELP=[
   ['Where the places come from','Locations come from OpenBible.info, which draws on more than seventy atlases and dictionaries. Each place says how certain its location is: well established, likely or uncertain.',null],
   ['The Bible text','Scripture is the Berean Standard Bible, which is in the public domain. Place names follow its spelling, and other names it uses are listed on each place.',null],
   ['Borders and history','Empire borders come from the Cliopatria dataset (Seshat Global History Databank). The twelve tribes are drawn from the town lists in Joshua 13–19. All borders are approximate.',null],
-  ['Dictionaries and photos','Place articles come from three public-domain reference works: Easton’s Bible Dictionary (1897), the International Standard Bible Encyclopedia (1915) and Hitchcock’s Bible Names (1869). On a place, choose the Dictionary tab. On a computer, “Open in a window” puts the article beside your maps, so you can read it next to the Bible; underlined references open in the reader. Photos come from Wikimedia Commons; tap any photo to see who took it and its license.',null],
+  ['Dictionaries and photos','Place articles come from the Tyndale Open Bible Dictionary (2023), written by more than a hundred evangelical scholars, with the classic International Standard Bible Encyclopedia (1915) for longer reading. Hebrew and Greek names and their meanings come from STEPBible.org at Tyndale House, Cambridge. On a place, choose the Dictionary tab. On a computer, “Open in a window” puts the article beside your maps, so you can read it next to the Bible; underlined references open in the reader. Photos come from Wikimedia Commons; tap any photo to see who took it and its license.',null],
   ['Every source and license','The Sources and credits page lists everything the app draws on, with links and licenses.',()=>setMode('sources')]]]
 ];
 function renderHelp(){
@@ -2515,9 +2525,9 @@ const SRC=[
   ['Twelve tribes','Drawn for this app from the town lists in Joshua 13–19, using OpenBible.info locations.','','','The tribal areas in the Judges and early kingdom overlays. Approximate.'],
   ['World Imagery','Esri, Maxar, Earthstar Geographics, and the GIS User Community.','Esri terms of use','https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9','Satellite view, shown only when you choose Satellite.']]],
  ['Dictionaries',[
-  ['Easton’s Bible Dictionary','M. G. Easton, Illustrated Bible Dictionary, 3rd ed. (London: T. Nelson & Sons, 1897). Digital text from the Theographic Bible Metadata project by Robert Rouse.','Public domain','https://github.com/robertrouse/theographic-bible-metadata','The short dictionary entry on each place.'],
+  ['Tyndale Open Bible Dictionary','Tyndale House Publishers, 2023 (release 1.6), from the Tyndale Bible Dictionary edited by Walter A. Elwell and Philip W. Comfort. Converted to web format for this app; wording unchanged. Digital copy from the One Blue Thread project, checked against the official release.','CC BY-SA 4.0','https://tyndaleopenresources.com/','The Dictionary tab on each place.'],
   ['International Standard Bible Encyclopedia','James Orr, general editor (Chicago: Howard-Severance, 1915). Digital text from the CrossWire SWORD ISBE module, via the Bible Resources ISBE project.','Public domain','https://github.com/icfmp/Bible-Resources-ISBE','The full articles behind “Read the article.”'],
-  ['Hitchcock’s Bible Names','Roswell D. Hitchcock, An Interpreting Dictionary of Scripture Proper Names, in Hitchcock’s New and Complete Analysis of the Holy Bible (New York: A. J. Johnson, 1869). Data from BibleData by Brady Stephenson.','Public domain text; data CC BY 4.0','https://github.com/BradyStephenson/bible-data','The meaning of each place’s name.']]],
+  ['STEPBible Data','Tyndale House, Cambridge (STEPBible.org): TIPNR proper names, with name meanings from its brief Hebrew and Greek lexicons, which abridge Brown-Driver-Briggs. Extracted for this app.','CC BY 4.0','https://github.com/STEPBible/STEPBible-Data','The Hebrew or Greek form of each place name and its meaning.']]],
  ['Photos',[
   ['Wikimedia Commons','Many photographers. Each photo’s photographer and license are shown when you tap it, with a link to its Commons page. Most are under Creative Commons licenses; some are public domain.','Various, shown on each photo','https://commons.wikimedia.org/','Place photos.']]],
  ['History and statistics',[
