@@ -9,10 +9,19 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Every Place">
 <meta property="og:description" content="Every place in Scripture on a real map: journeys, the Bible read in order, and how the gospel spread to the ends of the earth.">
-<meta property="og:image" content="https://keyportbiblechurch.github.io/EveryPlace/thumb.png">
+<meta property="og:site_name" content="Every Place">
+<meta property="og:url" content="https://keyportbiblechurch.github.io/EveryPlace/">
+<meta property="og:image" content="https://keyportbiblechurch.github.io/EveryPlace/thumb.png?v=4">
+<meta property="og:image:secure_url" content="https://keyportbiblechurch.github.io/EveryPlace/thumb.png?v=4">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Every Place: every place in Scripture, on a real map. A map of Paul's second missionary journey.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="twitter:title" content="Every Place">
+<meta name="twitter:description" content="Every place in Scripture on a real map: journeys, the Bible read in order, and how the gospel spread to the ends of the earth.">
+<meta name="twitter:image" content="https://keyportbiblechurch.github.io/EveryPlace/thumb.png?v=4">
+<meta name="twitter:image:alt" content="Every Place: every place in Scripture, on a real map.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#ffffff">
@@ -694,7 +703,7 @@ LAYOUT: map fills the screen; a calm reading column beside it (desktop) or benea
 --river:light-dark(#9fbcc7,#2c4a55);--border:light-dark(#d8d4cc,#353b3f);
 --bg:light-dark(#ffffff,#121517);--ink:light-dark(#16191b,#eceeef);--mute:light-dark(#6b7276,#90989c);
 --line:light-dark(#ebedee,#23282b);--chip:light-dark(#f3f4f5,#1c2124);
---acc:light-dark(#e2492b,#ff7656);--acc2:light-dark(#f4ad9c,#8f4636);--onacc:#fff}
+--brand:light-dark(#1d4e63,#8cc0d2);--onbrand:light-dark(#fff,#0d1a20);--sand:light-dark(#c8a974,#b99b66);--acc:light-dark(#e2492b,#ff7656);--acc2:light-dark(#f4ad9c,#8f4636);--onacc:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -702,7 +711,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-u
 #app{position:relative;display:grid;height:100dvh;grid-template-columns:var(--pw,380px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
 header{grid-column:1/-1;display:flex;gap:16px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg);z-index:5}
 h1{font:600 16px/1 Inter,sans-serif;margin:0;white-space:nowrap;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
-h1::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent)}
+h1 .logo{flex:none;width:30px;height:30px}h1 .wm{display:flex;flex-direction:column;gap:2px}h1 small{font:500 11px/1 Inter,sans-serif;color:var(--mute);letter-spacing:0}
 .tabs{display:flex;margin-left:auto;background:var(--chip);border-radius:10px;padding:3px}
 .tabs button{font:500 14px Inter,sans-serif;border:0;background:none;color:var(--mute);border-radius:8px;padding:0 14px;min-height:36px;cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px #0000001f}
@@ -780,6 +789,20 @@ a:hover{text-decoration-color:var(--acc)}
 .orig{font-family:"SBL Hebrew","Ezra SIL","Noto Serif Hebrew","Times New Roman",serif;font-size:18px;unicode-bidi:isolate}
 .dtext h4{font:600 15px/1.35 Inter,sans-serif;margin:18px 0 6px}.dtext .toc{font:13px/1.5 Inter,sans-serif;color:var(--mute);margin:0 0 2px}
 .wcred{font-size:11px;color:var(--mute);margin-top:16px}
+.subnav{display:flex;gap:4px;padding:10px 22px 0;flex:none;overflow-x:auto;scrollbar-width:none}
+.subnav[hidden]{display:none}.subnav::-webkit-scrollbar{display:none}
+.subnav button{border:1px solid var(--line);background:none;color:var(--mute);font:500 13px Inter,sans-serif;border-radius:999px;padding:0 14px;min-height:34px;cursor:pointer;white-space:nowrap}
+.subnav button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--onbrand)}
+@media(max-width:820px){.subnav{padding:4px 16px 8px}}
+.plsearch input{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;font:15px Inter,sans-serif;margin:8px 0}
+.plf{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 6px}.plf button{border:1px solid var(--line);background:none;color:var(--mute);font:500 13px Inter,sans-serif;border-radius:8px;padding:0 12px;min-height:32px;cursor:pointer}.plf button.on{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);border-color:transparent}
+.row.top{align-items:flex-start;gap:12px}.grow{flex:1}
+#pllist .list .n{flex:none}
+.azbar{display:flex;flex-wrap:wrap;gap:2px;margin:6px 0 4px}.azbar button{border:0;background:none;color:var(--acc);font:600 13px Inter,sans-serif;min-width:26px;min-height:30px;border-radius:6px;cursor:pointer}.azbar button:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.azh{margin:18px 0 2px;font-size:13px;color:var(--mute)}
+.dk{font:500 11px Inter,sans-serif;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:1px 7px}
+.psub{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;font-size:14px;margin:4px 0 0}
+.psub .dot{margin-right:8px}.psub span+span::before{content:'·';margin:0 7px;color:var(--mute)}
 .pfacts{font-size:14px;line-height:1.5;margin:12px 0 0}.pfacts p{margin:4px 0}.pfacts a{color:var(--mute)}
 #pmean i{font-family:"Source Serif 4",Georgia,serif;font-size:16px}
 .ptabs{display:flex;gap:4px;margin:20px 0 4px;border-bottom:1px solid var(--line)}
@@ -830,6 +853,7 @@ a:hover{text-decoration-color:var(--acc)}
 .ph img.ok{opacity:1;transform:none}
 .ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font-size:12px;color:#fff;background:linear-gradient(transparent,#0009);pointer-events:none}
 .ph .off{display:none}
+.phlink{font-size:13px;margin:12px 0 0}
 .ph.blocked button{display:none}
 .ph.blocked .off{display:grid;place-items:center;position:absolute;inset:0;color:#fff;font-weight:500;font-size:14px;text-decoration:none;text-shadow:0 1px 3px #0006}
 .phnote{font-size:12px;color:var(--mute);margin:4px 0 0}
@@ -867,13 +891,13 @@ a:hover{text-decoration-color:var(--acc)}
  header>*{pointer-events:auto}
  h1{display:none}
  .search{width:100%}
- .search::before{content:"";position:absolute;left:15px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--acc);pointer-events:none}
+ .search::before{content:"";position:absolute;left:11px;top:13px;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 48 48'%3E%3Cdefs%3E%3CclipPath id='rsd'%3E%3Crect width='48' height='48' rx='12.48'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23rsd)'%3E%3Crect width='48' height='48' fill='%231D4E63'/%3E%3Cg transform='translate(24 25.6) scale(0.9) translate(-24 -26)'%3E%3Cpath d='M24 45.5s-14.5-12.8-14.5-24.3a14.5 14.5 0 0 1 29 0c0 11.5-14.5 24.3-14.5 24.3z' fill='none' stroke='%23F3EBDC' stroke-width='3.6' stroke-linejoin='round'/%3E%3Cpath d='M24.00 10.10 L27.48 18.80 L20.52 18.80z' fill='%23F3EBDC'/%3E%3Cpath d='M24.00 34.10 L27.48 18.80 L20.52 18.80z' fill='%23F3EBDC'/%3E%3Cpath d='M32.70 18.80 L24.00 15.32 L24.00 22.28z' fill='%23F3EBDC'/%3E%3Cpath d='M15.30 18.80 L24.00 15.32 L24.00 22.28z' fill='%23F3EBDC'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center/18px no-repeat;pointer-events:none}
  .search input{background:var(--bg);border-color:var(--line);box-shadow:0 2px 12px #00000024;min-height:44px;border-radius:12px;padding-left:36px}
  #results{top:50px}
  .tabs{position:fixed;left:0;right:0;bottom:0;margin:0;border-radius:0;background:var(--bg);border-top:1px solid var(--line);padding:4px 8px calc(env(safe-area-inset-bottom) + 4px);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);z-index:1200}
  .tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;font-size:11px;font-weight:500;padding:0}
  .tabs button svg{display:block}
- .tabs button[aria-pressed=true]{background:none;box-shadow:none;color:var(--acc)}
+ .tabs button[aria-pressed=true]{background:none;box-shadow:none;color:var(--brand)}
  #sheet{position:fixed;left:0;right:0;bottom:var(--tabh,60px);height:calc(100dvh - var(--tabh,60px) - var(--top));border:0;background:var(--bg);border-radius:18px 18px 0 0;box-shadow:0 -6px 28px #00000026;z-index:1000;transition:transform .42s cubic-bezier(.2,.85,.25,1);will-change:transform}
  #grip{display:grid}
  aside{padding:0 16px 32px;overflow-y:auto}
@@ -913,14 +937,15 @@ a:hover{text-decoration-color:var(--acc)}
 .ttrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .ttrack::-webkit-scrollbar{display:none}
 .tslide{flex:0 0 100%;scroll-snap-align:center;padding:40px 30px 10px;min-height:310px}
-.tic{width:68px;height:68px;border-radius:20px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 12%,var(--bg));color:var(--acc);margin-bottom:18px}
+.tslide:first-child .tic{background:none;width:auto;height:auto;border-radius:0}
+.tic{width:68px;height:68px;border-radius:20px;display:grid;place-items:center;background:color-mix(in srgb,var(--brand) 12%,var(--bg));color:var(--brand);margin-bottom:18px}
 .tslide h2{font-size:26px;margin:0 0 10px}
 .tslide p{font-size:16px;line-height:1.55;color:var(--mute);margin:0}
 .tslide .tv{margin-top:14px;font:italic 15px/1.5 "Source Serif 4",Georgia,serif;color:var(--ink)}
 .tfoot{display:flex;align-items:center;gap:8px;padding:14px 20px 20px}
 .tdots{flex:1;display:flex;gap:6px}
 .tdots i{width:7px;height:7px;border-radius:50%;background:var(--border);cursor:pointer;transition:all .25s}
-.tdots i.on{width:20px;border-radius:4px;background:var(--acc)}
+.tdots i.on{width:20px;border-radius:4px;background:var(--brand)}
 .hlist{display:grid;gap:6px}
 .hitem{border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg)}
 .hitem summary{cursor:pointer;list-style:none;font:500 15px Inter;padding:12px 0;display:flex;justify-content:space-between;align-items:center;min-height:44px}
@@ -942,6 +967,8 @@ a:hover{text-decoration-color:var(--acc)}
 .mapwrap[data-n="2"]{grid-template-columns:1fr 1fr}
 .mapwrap[data-n="3"]{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
 .mapwrap[data-n="3"] .vmain{grid-row:1/3}
+.vmain #toast{position:absolute;top:62px;bottom:auto}
+@media(min-width:821px){.mapwrap:not([data-n="1"]) #erachip{top:10px;bottom:auto;left:96px}.mapwrap:not([data-n="1"]) #eramenu{top:52px;bottom:auto}}
 .mapwrap[data-n="4"]{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
 .layers{position:absolute;right:10px;bottom:26px;z-index:800;display:flex;gap:8px;align-items:center;background:none;box-shadow:none;padding:0}
 .seg{display:flex;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-radius:10px;padding:3px;box-shadow:0 2px 10px #00000026}
@@ -983,7 +1010,7 @@ header{z-index:2000}
 .chc:hover{border-color:var(--mute)}
 .chc.rd{background:color-mix(in srgb,var(--acc) 9%,var(--bg))}
 .chc.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.primary{background:var(--brand);color:var(--onbrand);border-color:var(--brand)}
 .btn.ghost{border-color:transparent;background:var(--chip);color:var(--mute)}
 .btn.ghost:hover{color:var(--ink)}
 #bpick{position:absolute;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(10px);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
@@ -1128,6 +1155,18 @@ aside{position:relative}
 .mi input{appearance:none;width:44px;height:26px;border-radius:13px;background:var(--border);position:relative;flex:none;cursor:pointer;transition:background .2s}
 .mi input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .2s}
 .mi input:checked{background:var(--acc)}.mi input:checked::after{transform:translateX(18px)}
+#mapkey{position:absolute;left:10px;top:10px;z-index:850}
+#keyBtn{min-height:34px;padding:0 10px}
+#keyPop{position:absolute;left:0;top:42px;width:250px;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px #0000002e;padding:12px 14px;font-size:13px}
+#keyPop[hidden]{display:none}
+#keyPop p{margin:6px 0;display:flex;align-items:center;gap:10px}#keyPop .kt{font-weight:600;margin-top:0}#keyPop .kn{display:block;color:var(--mute);font-size:12px;margin-top:10px}
+.kd{flex:none;width:12px;height:12px;border-radius:50%;box-sizing:border-box;display:inline-block}
+.kd.k3{background:var(--acc);border:2px solid var(--acc)}.kd.k2{background:var(--acc2);border:2px solid var(--acc)}.kd.k1{background:var(--bg);border:1.5px dashed var(--acc)}
+.kd.kmin{width:7px;height:7px;margin:0 2.5px;background:color-mix(in srgb,var(--mute) 45%,transparent);border:1px solid var(--mute)}
+.kd.ksz{width:18px;height:18px;margin:-3px;background:var(--acc);border:2px solid var(--acc)}
+.kd.kring{width:18px;height:18px;margin:-3px;border:2px solid var(--ink)}
+@media(max-width:820px){#mapkey{left:auto;right:12px;top:calc(var(--top) + 52px)}#keyPop{left:auto;right:0}}
+.present #mapkey{display:none}
 #toast{position:fixed;left:50%;bottom:calc(var(--tabh,0px) + 24px);transform:translate(-50%,10px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;max-width:min(92vw,440px);text-align:center;z-index:4000;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #pres{position:fixed;left:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,40px);max-width:min(600px,calc(100vw - 32px));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-radius:18px;padding:clamp(18px,2.4vw,32px);box-shadow:0 18px 50px #00000033;z-index:2000;max-height:62vh;overflow:auto}
@@ -1149,7 +1188,7 @@ aside{position:relative}
 .hint{font:500 16px Inter;color:var(--acc);margin-top:16px}
 .big{font-size:34px;margin:6px 0}
 .stars{color:#f2a900;letter-spacing:2px}.stars span{color:var(--border)}
-.btn.go{width:100%;justify-content:center;min-height:52px;font-size:17px;background:var(--acc);border-color:var(--acc);color:#fff;margin-top:16px;border-radius:12px}
+.btn.go{width:100%;justify-content:center;min-height:52px;font-size:17px;background:var(--brand);border-color:var(--brand);color:var(--onbrand);margin-top:16px;border-radius:12px}
 .kids body{font-size:17px}
 .kids h2{font-size:32px}
 .kids .btn{min-height:46px;font-size:16px}
@@ -1173,27 +1212,30 @@ aside{position:relative}
 <body>
 <div id="app">
  <header>
-  <h1>Every Place</h1>
+  <h1><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 48 48"><defs><clipPath id="rhd"><rect width="48" height="48" rx="12.48"/></clipPath></defs><g clip-path="url(#rhd)"><rect width="48" height="48" fill="#1D4E63"/><g transform="translate(24 25.6) scale(0.86) translate(-24 -26)"><path d="M24 45.5s-14.5-12.8-14.5-24.3a14.5 14.5 0 0 1 29 0c0 11.5-14.5 24.3-14.5 24.3z" fill="none" stroke="#F3EBDC" stroke-width="3.6" stroke-linejoin="round"/><path d="M24.00 10.10 L27.48 18.80 L20.52 18.80z" fill="#F3EBDC"/><path d="M24.00 34.10 L27.48 18.80 L20.52 18.80z" fill="#F3EBDC"/><path d="M32.70 18.80 L24.00 15.32 L24.00 22.28z" fill="#F3EBDC"/><path d="M15.30 18.80 L24.00 15.32 L24.00 22.28z" fill="#F3EBDC"/></g></g></svg></g></svg><span class="wm">Every Place<small>Bible atlas</small></span></h1>
   <div class="search"><input id="q" type="search" placeholder="Find a place" aria-label="Find a place" autocomplete="off"><div id="results" hidden></div></div>
-  <nav class="tabs" aria-label="Views">
-   <button data-mode="today" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Today</span></button>
-   <button data-mode="book" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Books</span></button>
-   <button data-mode="journey" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="6" r="2.2"/><path d="M7 17.5c5-1 3-6.5 7-8.5 1.5-.8 2.6-1.4 3.2-2"/></svg><span>Journeys</span></button>
-   <button data-mode="history" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>Spread</span></button>
-   <button data-mode="game" aria-pressed="false" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg><span>Find it!</span></button>
+  <nav class="tabs" aria-label="Main sections">
+   <button data-group="read" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Read</span></button>
+   <button data-group="explore" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Explore</span></button>
+   <button data-group="learn" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-4.5L21 9l-9 4.5z"/><path d="M7 11v4.5c1.5 1.3 3 2 5 2s3.5-.7 5-2V11"/><path d="M21 9v5"/></svg><span>Learn</span></button>
   </nav>
   <button class="icon" id="menuBtn" aria-label="Menu" aria-haspopup="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <div id="menu" hidden role="menu"></div>
  </header>
  <div id="splitter" role="separator" aria-orientation="vertical" aria-label="Resize the reading panel. Drag, or use the arrow keys. Double-click to switch between normal and wide." aria-valuemin="0" tabindex="0"><span></span><div id="pwSizes" role="group" aria-label="Panel size"><button data-pw="map" title="Map only" aria-label="Map only"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button data-pw="def" title="Normal size" aria-label="Normal size"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button><button data-pw="read" title="Wide reading" aria-label="Wide reading"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
  <button id="pwOpen" aria-label="Show the reading panel" title="Show the reading panel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
- <section id="sheet"><button id="grip" aria-label="Resize panel"></button><div id="bpick" hidden role="dialog" aria-label="Choose a book and chapter"></div><aside id="panel" aria-live="polite"><p class="mute">Loading the atlas…</p></aside></section>
+ <section id="sheet"><button id="grip" aria-label="Resize panel"></button><div id="bpick" hidden role="dialog" aria-label="Choose a book and chapter"></div><nav id="subnav" class="subnav" aria-label="Section" hidden></nav><aside id="panel" aria-live="polite"><p class="mute">Loading the atlas…</p></aside></section>
  <div id="lb" hidden role="dialog" aria-label="Photos"></div>
  <div id="pres" hidden aria-live="polite"></div>
  <div id="presbar" hidden><button class="icon" id="pPrev" aria-label="Previous">‹</button><button class="icon" id="pNext" aria-label="Next">›</button><button class="btn" id="pEnd">Exit</button></div>
  <div id="toast" hidden role="status"></div>
  <div id="tour" hidden></div>
- <div class="mapwrap" data-n="1"><div class="view vmain"><div id="map" aria-label="Map"></div><div id="hud" hidden aria-live="polite"></div><div id="erachip"><button id="eraBtn" aria-haspopup="true"></button><div id="eramenu" hidden></div></div><div class="layers" id="layers" hidden></div></div></div>
+ <div class="mapwrap" data-n="1"><div class="view vmain"><div id="map" aria-label="Map"></div><div id="hud" hidden aria-live="polite"></div><div id="mapkey"><button class="mapbtn" id="keyBtn" aria-expanded="false" aria-controls="keyPop"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Key</span></button>
+ <div id="keyPop" hidden role="dialog" aria-label="Map key"><p class="kt">Map key</p>
+ <p><i class="kd k3"></i>Location well established</p><p><i class="kd k2"></i>Location likely</p><p><i class="kd k1"></i>Location uncertain</p>
+ <p><i class="kd kmin"></i>Named less often in this book</p><p><i class="kd ksz"></i>Bigger dot: named more often</p><p><i class="kd kring"></i>The place you have open</p>
+ <p class="kn">Shaded areas show the borders of the era you choose, which are approximate.</p></div></div>
+ <div id="erachip"><button id="eraBtn" aria-haspopup="true"></button><div id="eramenu" hidden></div></div><div class="layers" id="layers" hidden></div></div></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script>
@@ -1210,6 +1252,8 @@ const probe=document.createElement('i');probe.style.display='none';document.body
 const css=n=>{probe.style.color=`var(${n})`;return getComputedStyle(probe).color||'#888'};
 const confC=c=>c>=700?3:c>=400?2:1;
 const CONFW=['','uncertain','likely','well established'];
+const TYPEN={settlement:'Town','region':'Region','campsite':'Campsite','body of water':'Sea or lake','natural area':'Natural area','district in settlement':'City district','special':'Place','people group':'People','mountain range':'Mountain range','mountain pass':'Mountain pass','stone heap':'Stone heap'};
+function typeName(t){return TYPEN[t]||(t?t[0].toUpperCase()+t.slice(1):'Place')}
 
 const map=L.map('map',{zoomControl:false,minZoom:2,maxZoom:12,worldCopyJump:true,zoomSnap:.25,zoomDelta:.5,wheelPxPerZoomLevel:110,wheelDebounceTime:20,attributionControl:true}).setView([32,36],6);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1281,7 +1325,7 @@ L.control.zoom({position:'topright'}).addTo(map);
 map.attributionControl.setPrefix('');
 map.attributionControl.addAttribution('OpenBible.info · Natural Earth · Cliopatria · <a href="#sources">Sources</a>');
 ['base','water','rivers','borders','routes','pts'].forEach((p,i)=>{map.createPane(p).style.zIndex=300+i*10});
-map.createPane('eras').style.zIndex=305;map.createPane('eraLbl').style.zIndex=335;map.getPane('eras').style.pointerEvents='none';map.getPane('eraLbl').style.pointerEvents='none';
+map.createPane('eras').style.zIndex=305;map.createPane('eraLbl').style.zIndex=355;map.getPane('eras').style.pointerEvents='none';map.getPane('eraLbl').style.pointerEvents='none';
 map.getPane('base').style.pointerEvents='none';map.getPane('water').style.pointerEvents='none';map.getPane('rivers').style.pointerEvents='none';map.getPane('borders').style.pointerEvents='none';
 const R={eras:L.canvas({pane:'eras',padding:.3}),base:L.canvas({pane:'base',padding:.3}),water:L.canvas({pane:'water',padding:.3}),rivers:L.canvas({pane:'rivers',padding:.3}),borders:L.canvas({pane:'borders',padding:.3}),pts:L.canvas({pane:'pts',padding:.3,tolerance:6})};
 let LY={};
@@ -1290,7 +1334,7 @@ const fg=L.layerGroup().addTo(map), rg=L.layerGroup().addTo(map);
 function styleBase(init){
  const land={stroke:true,color:css('--coast'),weight:.6,fillColor:css('--land'),fillOpacity:1};
  const water={stroke:true,color:css('--coast'),weight:.6,fillColor:css('--sea'),fillOpacity:1};
- LY.world.setStyle(land);LY.out.setStyle(land);LY.land.setStyle(land);LY.lakes.setStyle(water);LY.wlakes.setStyle(water);
+ LY.world.setStyle(land);LY.out.setStyle({...land,stroke:false});LY.land.setStyle({...land,stroke:false});if(LY.coast)LY.coast.setStyle({color:css('--coast'),weight:.6,fill:false});LY.lakes.setStyle(water);LY.wlakes.setStyle(water);
  LY.rivers.setStyle(f=>({color:css('--river'),weight:f.properties.scalerank<=4?1.3:.8,opacity:.9}));
  LY.borders.setStyle({color:css('--border'),weight:.7,opacity:.9});
  if(!init)drawMode();
@@ -1300,13 +1344,13 @@ function zoomLayers(){
  if(!LY.world)return;
  const z=map.getZoom(),hi=z>=4.5;
  const sw=(l,on)=>on?map.hasLayer(l)||l.addTo(map):map.removeLayer(l);
- sw(LY.world,!hi);sw(LY.out,hi);sw(LY.land,hi);sw(LY.lakes,hi);sw(LY.wlakes,!hi);sw(LY.rivers,z>=5);
+ sw(LY.world,!hi);sw(LY.out,hi);sw(LY.land,hi);if(LY.coast)sw(LY.coast,hi);sw(LY.lakes,hi);sw(LY.wlakes,!hi);sw(LY.rivers,z>=5);
  sw(LY.borders,S.mode==='history');
  sw(LY.seas,z>=4&&z<8);
 }
 function buildBase(){
  const g=(fc,r,pane)=>L.geoJSON(fc,{renderer:r,pane,interactive:false});
- LY.world=g(BASE.worldLand,R.base,'base');LY.out=g(BASE.worldOut,R.base,'base');LY.land=g(BASE.land,R.base,'base');
+ LY.world=g(BASE.worldLand,R.base,'base');LY.out=g(BASE.worldOut,R.base,'base');LY.land=g(BASE.land,R.base,'base');if(BASE.coastHi)LY.coast=g(BASE.coastHi,R.base,'base');
  LY.lakes=g(BASE.lakes,R.water,'water');LY.wlakes=g(BASE.worldLakes,R.water,'water');
  LY.rivers=g({type:'FeatureCollection',features:BASE.rivers.features.filter(f=>f.properties.scalerank<=9)},R.rivers,'rivers');
  LY.borders=g(BASE.borders,R.borders,'borders');
@@ -1338,12 +1382,13 @@ function verseHTML(osis){
  for(let v=+m[3];v<=+(m[4]||m[3]);v++){const k=`${m[1]}.${m[2]}.${v}`;if(V[k])out.push(`<sup>${v}</sup> ${esc(V[k])}`)}
  return `<div class="verse"><button class="vref" data-read="${esc(osis)}" title="Read the chapter">${esc(refLabel(osis))}</button>${out.join(' ')}</div>`;
 }
+function mkMinor(i){return L.circleMarker(ll(i),{renderer:R.pts,pane:'pts',radius:3.2,color:css('--mute'),weight:1,opacity:.55,fillColor:css('--mute'),fillOpacity:.35})}
 function mk(i,opt={}){
  const c=confC(P(i)[5]),acc=css('--acc');
  return L.circleMarker(ll(i),{renderer:R.pts,pane:'pts',radius:opt.r||6,color:acc,weight:c===1?1.5:2,dashArray:c===1?'2 2':null,fillColor:c===3?acc:c===2?css('--acc2'):css('--bg'),fillOpacity:c===1?.7:.95});
 }
 let lastHash='';
-function setHash(h){lastHash=h;queueMicrotask(()=>{try{syncEra()}catch(e){}});try{if(location.hash.slice(1)!==h)history.replaceState(null,'','#'+h)}catch(e){}}
+function setHash(h){lastHash=h;try{subnav(S.mode,hubFromHash(h))}catch(e){}queueMicrotask(()=>{try{syncEra()}catch(e){}});try{if(location.hash.slice(1)!==h)history.replaceState(null,'','#'+h)}catch(e){}}
 
 /* ---------- BOOK MODE ---------- */
 function bookPlaces(b,ch){
@@ -1358,9 +1403,13 @@ function renderBook(fit){
  fg.clearLayers();rg.clearLayers();
  const pts=[],best={};
  const lab=[];list.slice().sort((x,y)=>y[1].length-x[1].length).forEach(([i])=>{if(!lab.some(j=>Math.abs(P(j)[3]-P(i)[3])<.035&&Math.abs(P(j)[4]-P(i)[4])<.02)){lab.push(i);best[i]=1}});
+ const MAJ=40,many=list.length>60;
+ const TOP12=new Set(list.slice().sort((x,y)=>y[1].length-x[1].length).filter(x=>best[x[0]]).slice(0,12).map(x=>x[0]));
+ const major=new Set(many?list.slice().sort((x,y)=>y[1].length-x[1].length).slice(0,MAJ).map(x=>x[0]):list.map(x=>x[0]));
  list.forEach(([i,vs],k)=>{
+  if(!major.has(i)){const m=mkMinor(i).addTo(fg);pts.push(ll(i));m.bindTooltip(esc(P(i)[2]),{className:'lbl auto',direction:'right',offset:[6,0]});m.on('click',()=>openPlace(i));return}
   const m=mk(i,{r:Math.min(5+Math.sqrt(vs.length)*1.6,13)}).addTo(fg);pts.push(ll(i));
-  const top=k<10&&list.length<=40;m.bindTooltip(esc(P(i)[2]),{className:top?'lbl':'lbl auto',direction:'right',offset:[8,0],permanent:(top||list.length<=150)&&!!best[i]});
+  const top=(k<10&&list.length<=40)||(many&&TOP12.has(i));m.bindTooltip(esc(P(i)[2]),{className:top?'lbl':'lbl auto',direction:'right',offset:[8,0],permanent:(top||list.length<=150)&&!!best[i]});
   m.on('click',()=>openPlace(i));
  });
  list.forEach(([i])=>{const sh=shapeOf(i);if(sh&&sh[0]==='l')drawShape(i,rg,false)});
@@ -1370,7 +1419,7 @@ function renderBook(fit){
  <div class="navbar"><button class="icon sm" id="pb" aria-label="Previous book" ${bi===0?'disabled':''}>‹</button><button class="bkpick" id="bkp" aria-haspopup="dialog" aria-label="Choose a book and chapter"><span>${esc(b[1])}</span>${CHEV}</button><button class="icon sm" id="nb" aria-label="Next book" ${bi===65?'disabled':''}>›</button><span class="grow"></span>${tools(false)}</div>
  ${chStrip(S.book,S.ch,'book')}
  <div id="bkbody">
- <p class="mute small">${list.length? `${list.length} place${list.length>1?'s':''} named ${S.ch?'in chapter '+S.ch:'in '+esc(b[1])}. Larger dots are mentioned more often.`:''}</p>
+ <p class="mute small">${list.length? `${list.length} place${list.length>1?'s':''} named ${S.ch?'in chapter '+S.ch:'in '+esc(b[1])}. Larger dots are mentioned more often.${list.length>60?' Small gray dots are places named less often; choose a chapter to see each one clearly.':''}`:''}</p>
  ${S.ch?'':settingHTML(S.book)}
  <div class="row"><button class="btn primary" id="rd">${IC.read}<span>${S.ch?'Read chapter '+S.ch:'Read from chapter 1'}</span></button><button class="btn" data-present>${IC.present}<span>Present</span></button></div>
  <div class="legend"><span><i class="dot c3"></i>Well established</span><span><i class="dot c2"></i>Likely</span><span><i class="dot c1"></i>Uncertain</span></div>
@@ -1393,14 +1442,14 @@ function openPlace(i,fromSearch){
  const others=D.books.filter(b=>groups[b[0]]&&b[0]!==(inBook.length?S.book:''));
  const show=inBook.length?inBook:p[9];
  const c=confC(p[5]);const alts=(p[10]||[]).filter(a=>!/(ians|ans|ews|ites)$/.test(a));
- setSheet('half');panel.scrollTop=0;
+ setSheet('half');resetScroll();
  {const sb=shapeBounds(i);if(sb&&(sb.getNorth()-sb.getSouth()>.15||sb.getEast()-sb.getWest()>.15))goBounds([[sb.getSouth(),sb.getWest()],[sb.getNorth(),sb.getEast()]],{padding:[40,40],maxZoom:9});else go(ll(i),Math.max(map.getZoom(),9))}
  rg.clearLayers();drawShape(i,rg,true);L.circleMarker(ll(i),{renderer:R.pts,pane:'pts',radius:16,color:css('--ink'),weight:2,fill:false,interactive:false}).addTo(rg);
  if(S.mode!=='book'){stopAnim();fg.clearLayers();rg.clearLayers();JR=null;mk(i,{r:8}).addTo(fg);L.circleMarker(ll(i),{renderer:R.pts,pane:'pts',radius:16,color:css('--ink'),weight:2,fill:false,interactive:false}).addTo(rg)}
  panel.innerHTML=`
- <div class="row between"><button class="btn" id="back">‹ ${S.mode==='today'?'Today':S.mode==='passport'?'Passport':S.mode==='plan'?'Plan':S.mode==='book'?esc(BK[S.book][1]):S.mode==='read'?esc(BK[S.rb][1])+' '+S.rc:'Back'}</button>${tools(false)}</div>
+ <div class="row between"><button class="btn" id="back">‹ ${S.mode==='today'?'Today':S.mode==='passport'?'Passport':S.mode==='plan'?'Plan':S.mode==='places'?'Places A–Z':S.mode==='book'?esc(BK[S.book][1]):S.mode==='read'?esc(BK[S.rb][1])+' '+S.rc:'Back'}</button>${tools(false)}</div>
  <h2>${esc(p[2])}</h2>
- <div class="row"><span class="chip"><i class="dot c${c}"></i>Location ${CONFW[c]}</span><span class="chip">${esc(p[6])}</span><span class="chip">${p[9].length} verse${p[9].length>1?'s':''}</span></div>
+ <p class="psub"><i class="dot c${c}" title="Location ${CONFW[c]}"></i><span>${esc(typeName(p[6]))}</span><span>${p[9].length} verse${p[9].length>1?'s':''}</span><span class="mute">Location ${c===3?'certain':CONFW[c]}</span></p>
  ${photoStrip(i)}
  <div class="pfacts">
   <p>Identified with <b>${esc(p[8])}</b>.${p[7]>1?` One of ${p[7]} proposed sites; the best supported is shown.`:''} <a href="https://www.openbible.info/geo/ancient/${esc(p[0])}/${esc(p[1])}" target="_blank" rel="noopener">Alternatives</a></p>
@@ -1416,8 +1465,8 @@ function openPlace(i,fromSearch){
  </div>
  <div id="ptD" hidden></div>
  ${credit(['Photos: Wikimedia Commons contributors (tap a photo for its credit)','Dictionary: Tyndale Open Bible Dictionary © 2023 Tyndale House Publishers, CC BY-SA 4.0, converted to web format','Encyclopedia: ISBE (1915), public domain','Hebrew and Greek names: STEPBible.org, Tyndale House Cambridge (CC BY 4.0)'])}`;
- panel.scrollTop=0;wirePhotos();enter();fillDict(i);
- $('#back').onclick=()=>{rg.clearLayers();S.place=null;S.mode==='today'?renderToday(false):S.mode==='plan'?renderPlan():S.mode==='passport'?renderPassport(false):S.mode==='book'?renderBook(false):S.mode==='read'?openRead(S.rb,S.rc,S.rv):S.mode==='journey'?renderJourney(false):S.mode==='game'?renderGame():renderHistory(false)};
+ resetScroll();wirePhotos();enter();fillDict(i);
+ $('#back').onclick=()=>{rg.clearLayers();S.place=null;S.mode==='today'?renderToday(false):S.mode==='plan'?renderPlan():S.mode==='passport'?renderPassport(false):S.mode==='book'?renderBook(false):S.mode==='read'?openRead(S.rb,S.rc,S.rv):S.mode==='journey'?renderJourney(false):S.mode==='game'?renderGame():S.mode==='places'?renderPlaces(false):renderHistory(false)};
  if($('#more'))$('#more').onclick=e=>{$('#vv').innerHTML=show.map(verseHTML).join('');e.target.remove()};
  panel.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{setMode('book',true);S.book=x.dataset.b;S.ch=0;renderBook(false);openPlace(i)});
 }
@@ -1462,7 +1511,7 @@ function openIsbe(i){
  const p=P(i);const r=DICT&&DICT[p[1]];if(!r||!r.i)return;
  panel.innerHTML=`<div class="row between"><button class="btn" id="back">‹ ${esc(p[2])}</button><span class="tools">${isM()?'':`<button class="btn ghost sm winBtn" data-win="${i}" data-src="i">${WINI}<span>Open in a window</span></button>`}</span></div><h2>${esc(r.i[0])}</h2><p class="small mute">International Standard Bible Encyclopedia, 1915</p><div class="isbe" id="isbeTxt"><p class="mute">Opening the article…</p></div><p class="dnote">${DICTNOTE}</p>
  ${credit(['James Orr, ed., <i>The International Standard Bible Encyclopedia</i> (Howard-Severance, 1915), public domain; text from the CrossWire SWORD module via Bible Resources ISBE'])}`;
- panel.scrollTop=0;enter();
+ resetScroll();enter();
  $('#back').onclick=()=>{S.ptab='d';openPlace(i,true)};
  loadIsbe(p[1]).then(sh=>{const a=sh[p[1]];$('#isbeTxt').innerHTML=a?a[1]:'<p class="mute">This article isn’t available.</p>'}).catch(()=>{const el=$('#isbeTxt');if(el)el.innerHTML='<p class="mute">Couldn’t load the article. Check your connection; once opened, it stays available offline.</p>'});
 }
@@ -1508,7 +1557,7 @@ function journeyList(fit){
  const groups=[...new Set(D.journeys.map(j=>j.g))];
  panel.innerHTML=`<h2>Journeys</h2><p class="mute small">Follow each stop on the map with the Scripture that names it.</p>
  ${groups.map(g=>`<h3>${esc(g)}</h3><ul class="list">${D.journeys.filter(j=>j.g===g).map(j=>`<li><button data-j="${j.id}"><span>${esc(j.t)}</span><span class="n">${j.s.length} stops</span></button></li>`).join('')}</ul>`).join('')}${credit()}`;
- panel.querySelectorAll('[data-j]').forEach(x=>x.onclick=()=>{S.j=x.dataset.j;S.step=-1;setSheet('half');panel.scrollTop=0;renderJourney(true)});
+ panel.querySelectorAll('[data-j]').forEach(x=>x.onclick=()=>{S.j=x.dataset.j;S.step=-1;setSheet('half');resetScroll();renderJourney(true)});
  if(fit)goBounds(D.journeys.flatMap(j=>j.s.map(s=>ll(s[0]))),{padding:[20,20]});
  D.journeys.forEach(j=>{if(j.r)L.polyline(j.s.filter(s=>!s[2]).map(s=>ll(s[0])),{pane:'routes',color:css('--acc'),weight:1.5,opacity:.4,interactive:false}).addTo(rg)});
  fadePts();enter();
@@ -1719,7 +1768,7 @@ function openEvent(k){
  <p><a href="https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(h[7])}" target="_blank" rel="noopener">Read more about ${esc(h[7])}</a></p>
  <div class="row"><button class="icon" id="pe" aria-label="Earlier" ${k?'':'disabled'}>‹</button><span class="mute small" style="flex:1;text-align:center">${k+1} of ${D.history.length}</span><button class="icon" id="ne" aria-label="Later" ${k<D.history.length-1?'':'disabled'}>›</button></div>
  ${credit()}`;
- panel.scrollTop=0;enter();
+ resetScroll();enter();
  $('#back').onclick=()=>{rg.clearLayers();S.ev=null;renderHistory(false)};
  $('#pe').onclick=()=>openEvent(k-1);$('#ne').onclick=()=>openEvent(k+1);
 }
@@ -1742,15 +1791,22 @@ function photoStrip(i,hero){
  const items=hero?L_.slice(0,1):L_;
  return `<div class="photos${hero?' hero':''}" data-pi="${i}">${items.map((p,k)=>`<figure class="ph" style="background:linear-gradient(135deg,${esc(p[6][0]||'#ccc')},${esc(p[6][1]||p[6][0]||'#999')})"><button data-ph="${k}" aria-label="Open photo: ${esc(p[2])}"><img loading="lazy" decoding="async" alt="${esc(p[2])}" data-src="${esc(p[0])}"></button><a class="off" href="${esc(p[5])}" target="_blank" rel="noopener">Photo unavailable · view on Wikimedia Commons ↗</a><figcaption>${esc(p[2])}</figcaption></figure>`).join('')}</div>
  ${hero&&L_.length>1?`<button class="btn small" data-allph="${i}">All ${L_.length} photos</button>`:''}
- <p class="phnote"${PHBLOCK?'':' hidden'}>Photos can't display in this preview inside Claude. They appear on your own website; meanwhile, tap to view each on Wikimedia Commons.</p>`;
+ `;
 }
+function dropFig(fig){const strip=fig.closest('.photos');if(!strip||PHBLOCK)return;fig.remove();
+ if(!strip.querySelector('figure')){const nx=strip.nextElementSibling;if(nx&&nx.matches('[data-allph]'))nx.remove();strip.remove()}}
+function collapseBlocked(){panel.querySelectorAll('.photos').forEach(strip=>{const i=+strip.dataset.pi,L_=PH&&PH[i];if(!L_)return;
+ const nx=strip.nextElementSibling;if(nx&&nx.matches('[data-allph]'))nx.remove();
+ strip.outerHTML=`<p class="phlink"><a href="${esc(L_[0][5])}" target="_blank" rel="noopener">${L_.length} photo${L_.length>1?'s':''} on Wikimedia Commons ↗</a> <span class="mute">(photos show on your own website)</span></p>`});
+ panel.querySelectorAll('.phnote').forEach(n=>n.remove())}
 function wirePhotos(){
+ if(PHBLOCK){collapseBlocked();return}
  panel.querySelectorAll('.photos img').forEach(img=>{
   const fig=img.closest('figure'),u=img.dataset.src;
-  if(PHBLOCK){fig.classList.add('blocked');return}
+  if(PHBLOCK)return;
   loadImg(img,[u,backupURL(u,500),backupURL(u,330)].filter(Boolean),()=>{img.classList.add('ok');PHOKS++},()=>{
-   fig.classList.add('blocked');PHFAILS++;
-   if(IN_FRAME&&!PHOKS&&PHFAILS>=2){PHBLOCK=true;panel.querySelectorAll('.photos figure').forEach(f=>{if(!f.querySelector('img.ok'))f.classList.add('blocked')});panel.querySelectorAll('.phnote').forEach(n=>n.hidden=false)}});
+   PHFAILS++;dropFig(fig);
+   if(IN_FRAME&&!PHOKS&&PHFAILS>=2){PHBLOCK=true;collapseBlocked()}});
  });
  panel.querySelectorAll('.photos').forEach(s=>s.onclick=e=>{const b=e.target.closest('[data-ph]');if(!b||PHBLOCK)return;lightbox(+s.dataset.pi,+b.dataset.ph)});
  panel.querySelectorAll('[data-allph]').forEach(b=>b.onclick=()=>{if(PHBLOCK)openPlace(+b.dataset.allph,true);else lightbox(+b.dataset.allph,0)});
@@ -1803,7 +1859,8 @@ const IC={
 };
 const tools=(present=true)=>`<span class="tools">${present?`<button class="icon sm" data-present aria-label="Present on a screen" title="Present">${IC.present}</button>`:''}<button class="icon sm share" aria-label="Share a link to this view" title="Share link">${IC.share}</button></span>`;
 let toastT;
-function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>{el.classList.remove('on');setTimeout(()=>el.hidden=true,300)},2800)}
+function toastOnce(key,t){try{if(localStorage.getItem('eote-tip-'+key))return;localStorage.setItem('eote-tip-'+key,'1')}catch(e){}toast(t)}
+function toast(t){const el=$('#toast');{const host=!isM()&&document.querySelector('.vmain');if(host&&el.parentNode!==host)host.appendChild(el);if(isM()&&el.parentNode!==document.body)document.body.appendChild(el)}el.textContent=t;el.hidden=false;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>{el.classList.remove('on');setTimeout(()=>el.hidden=true,300)},2800)}
 function shareView(){
  if(window.top!==window){toast('Link updated for this exact view. Copy it with Share at the top of the page.');return}
  const url=location.href,title=document.title;
@@ -1824,7 +1881,17 @@ function markNames(text,ids){
   if(!hit)extra.push(i)});
  return h+(extra.length?' '+extra.map(i=>`<button class="pn pn2" data-p="${i}">${esc(P(i)[2])}</button>`).join(' '):'');
 }
-function pressTab(m){const t=m==='read'?'book':(m==='plan'||m==='passport')?'today':m;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===t))}
+const NAVG={read:[['today','Today'],['book','Bible'],['plan','Plan']],explore:[['journey','Journeys'],['history','Spread']],learn:[['places','Places A–Z'],['passport','Passport'],['game','Find it!']]};
+const GROUPOF={today:'read',book:'read',read:'read',plan:'read',journey:'explore',history:'explore',places:'learn',passport:'learn',game:'learn'};
+const GLAST={read:'today',explore:'journey',learn:'places'};
+function pressTab(m){const g=GROUPOF[m];if(g&&m!=='read')GLAST[g]=m;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.group===g));subnav(m)}
+function subnav(m,show){const nav=$('#subnav');if(!nav)return;const g=GROUPOF[m];
+ const hub=show!==undefined?show:(!!g&&m!=='read');
+ if(!g||!hub||PRES){nav.hidden=true;return}
+ const items=NAVG[g].filter(([k])=>!(KIDS&&k==='history'));
+ if(items.length<2){nav.hidden=true;return}
+ nav.innerHTML=items.map(([k,t])=>`<button data-sub="${k}" aria-pressed="${k===m}">${t}</button>`).join('');nav.hidden=false}
+function hubFromHash(h){if(['today','plan','passport','journeys','spread','game','places'].includes(h)||/^book-[a-z0-9]+(-\d+)?$/.test(h))return true;return false}
 function openRead(b,c,v){
  stop();stopAnim();JR=null;S.mode='read';S.rb=b;S.book=b;S.ch=c;pressTab(S.planDay!=null?'today':'read');zoomLayers();
  const n=BK[b][2];S.rc=Math.max(1,Math.min(n,c));
@@ -1862,7 +1929,7 @@ function renderRead(a,v0){
  fadePts();if(S.navDir){slideIn($('#rbody'),S.navDir);S.navDir=0}else enter();S.rv=0;
  if(PRES){const first=Object.keys(vp).map(Number).sort((x,y)=>x-y)[0];presVerse(v0||first||1)}
  else if(v0)requestAnimationFrame(()=>scrollToVerse(v0,true));
- else{panel.scrollTop=0;setHash(`read-${b.toLowerCase()}-${c}`);onReadScroll()}
+ else{resetScroll();setHash(`read-${b.toLowerCase()}-${c}`);onReadScroll()}
 }
 function scrollToVerse(v,instant){
  const el=panel.querySelector(`.rv[data-v="${v}"]`);if(!el)return;
@@ -1953,8 +2020,7 @@ let KIDS=false,G=null;
 try{KIDS=localStorage.getItem('eote-kids')==='1'}catch(e){}
 function applyKids(){
  document.documentElement.classList.toggle('kids',KIDS);
- document.querySelector('.tabs [data-mode=game]').hidden=!KIDS;
- document.querySelector('.tabs [data-mode=history]').hidden=KIDS;
+ subnav(S.mode,hubFromHash(lastHash));
  const sw=$('#kidsSw');if(sw)sw.checked=KIDS;
 }
 function newGame(){const p=D.game.slice();for(let i=p.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[p[i],p[j]]=[p[j],p[i]]}G={q:p.slice(0,10),k:0,stars:0,ans:null}}
@@ -2003,7 +2069,7 @@ function menuHTML(){
  <button class="mi" id="mSrc">${IC.read}<span>Sources and credits</span></button>
  <button class="mi" id="mShare">${IC.share}<span>Share a link to this view</span></button>
  <button class="mi" id="mPres"${S.mode==='game'?' disabled':''}>${IC.present}<span>Present on a screen</span></button>
- <label class="mi sw"><span>Kids mode<small>Bigger buttons and the Find it! game</small></span><input type="checkbox" id="kidsSw"${KIDS?' checked':''}></label>
+ <label class="mi sw"><span>Kids mode<small>Bigger buttons and text, and the Spread screen is hidden</small></span><input type="checkbox" id="kidsSw"${KIDS?' checked':''}></label>
  <div class="mi off"><span>Use offline<small id="offTxt">${ctl?'Maps, places and photos you open are saved on this device.':canSW?'Getting ready… reopen this menu in a moment.':'Works when the app is opened from your own website (like GitHub Pages) and added to your home screen.'}</small></span></div>
  ${ctl?'<button class="btn wide" id="saveAll">Save the whole Bible and dictionaries for offline</button>':''}`;
 }
@@ -2014,7 +2080,7 @@ function toggleMenu(open){
   $('#mShare').onclick=()=>{toggleMenu(false);shareView()};
   $('#mSrc').onclick=()=>{toggleMenu(false);setMode('sources')};
   $('#mPres').onclick=()=>{toggleMenu(false);presStart()};
-  $('#kidsSw').onchange=e=>{KIDS=e.target.checked;try{localStorage.setItem('eote-kids',KIDS?'1':'0')}catch(_){}applyKids();if(KIDS&&S.mode==='history')setMode('game');else if(!KIDS&&S.mode==='game')setMode('book');toast(KIDS?'Kids mode on':'Kids mode off')};
+  $('#kidsSw').onchange=e=>{KIDS=e.target.checked;try{localStorage.setItem('eote-kids',KIDS?'1':'0')}catch(_){}applyKids();if(KIDS&&S.mode==='history')setMode('game');toast(KIDS?'Kids mode on':'Kids mode off')};
   if($('#saveAll'))$('#saveAll').onclick=async e=>{const b=e.target;b.disabled=true;let n=0;
    for(const x of D.books){try{await fetch('bsb-'+x[0]+'.json')}catch(_){}n++;b.textContent=`Saving… ${n} of 66 books`}
    b.textContent='Saving the dictionaries…';
@@ -2118,12 +2184,11 @@ function renderPlan(){
  setHash('plan');stopAnim();fg.clearLayers();rg.clearLayers();S.place=null;
  drawTrail(D.plan.length,false);goBounds([[27,10],[42,48]],{padding:[10,10]});
  const cd=curDay();
- panel.innerHTML=`<div class="row between"><button class="btn" id="back">‹ Today</button></div>
- <h2>The whole plan</h2>
+ panel.innerHTML=`<h2>The whole plan</h2>
  <p class="small mute">365 days through the Bible in the order events happened. This order is approximate: scholars place Job, some psalms and some prophets differently. Tap a day to read it, or the circle to mark it read.</p>
  <ul class="list plan">${D.plan.map((p,d)=>{const dn=dayDone(d);return `<li${d===cd?' id="cur"':''}><div class="prow${dn?' dn':''}${d===cd?' cd':''}"><button class="tick" data-tick="${d}" aria-label="${dn?'Mark day '+(d+1)+' unread':'Mark day '+(d+1)+' read'}" aria-pressed="${dn}"></button><button class="pday" data-day="${d}"><span class="dn">Day ${d+1}</span><span>${esc(dayLabel(d))}</span></button></div></li>`}).join('')}</ul>
  ${credit()}`;
- $('#back').onclick=()=>setMode('today');
+ if($('#back'))$('#back').onclick=()=>setMode('today');
  panel.querySelector('.plan').onclick=e=>{
   const t=e.target.closest('[data-tick]');if(t){const d=+t.dataset.tick,on=!dayDone(d);let fresh=0;dayKeys(d).forEach(k=>{const [b,c]=k.split('.');fresh+=toggleRead(b,+c,on)});
    t.closest('.prow').classList.toggle('dn',on);t.setAttribute('aria-pressed',on);if(on)toast(`Day ${d+1} marked read${fresh?` · ${fresh} new stamp${fresh>1?'s':''}`:''}`);return}
@@ -2137,8 +2202,7 @@ function renderPassport(fit){
   if(on){m.bindTooltip(esc(p[2]),{className:'lbl',direction:'right',offset:[6,0]});m.on('click',()=>openPlace(i,true))}});
  if(fit!==false)goBounds([[27,10],[42,48]],{padding:[10,10]});fadePts();
  const recent=[];const seen=new Set();Object.entries(PG.read).sort((a,b)=>b[1]-a[1]).forEach(([k])=>(CH2P[k]||[]).forEach(i=>{if(!seen.has(i)&&recent.length<12){seen.add(i);recent.push(i)}}));
- panel.innerHTML=`<div class="row between"><button class="btn" id="back">‹ Today</button>${tools(false)}</div>
- <h2>Your passport</h2>
+ panel.innerHTML=`<div class="row between"><h2>Your passport</h2>${tools(false)}</div>
  <p class="pbig">${st.size.toLocaleString()}<span> of ${tot.toLocaleString()} places</span></p>
  <div class="meter"><i style="width:${st.size/tot*100}%"></i></div>
  <p class="small mute">A place is stamped when you read a chapter that names it. You've read ${chRead.toLocaleString()} of 1,189 chapters.</p>
@@ -2148,7 +2212,7 @@ function renderPassport(fit){
  ${recent.length?`<ul class="list">${recent.map(i=>`<li><button data-p="${i}"><i class="dot c3"></i><span>${esc(P(i)[2])}<span class="t">${esc(P(i)[6])}</span></span></button></li>`).join('')}</ul>`:'<div class="empty">Your first stamps appear when you mark a chapter as read.</div>'}
  ${DBREF?'<p class="small mute">Your progress is saved to your Claude account.</p>':'<p class="small mute">Your progress is saved on this device.</p>'}
  ${credit()}`;
- $('#back').onclick=()=>setMode('today');
+ if($('#back'))$('#back').onclick=()=>setMode('today');
  panel.querySelectorAll('[data-bk]').forEach(x=>x.onclick=()=>{S.book=x.dataset.bk;S.ch=0;setMode('book')});
  panel.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>openPlace(+x.dataset.p,true));
  enter();
@@ -2355,16 +2419,16 @@ function makeView(){
  el.innerHTML=`<div class="vmap" aria-label="Map ${n}"></div><div class="vbar"><span class="vn">Map ${n}</span><button class="vera" aria-haspopup="true"></button>${segHTML()}<button class="icon sm vclose" aria-label="Close map ${n}">×</button></div><div class="vmenu" hidden></div>`;
  $('.mapwrap').appendChild(el);
  const m=L.map(el.querySelector('.vmap'),{zoomControl:false,attributionControl:false,minZoom:2,maxZoom:12,zoomSnap:.25,zoomDelta:.5,wheelPxPerZoomLevel:110,worldCopyJump:true});
- VPANES.forEach((p,i)=>{m.createPane(p).style.zIndex=300+i*10});m.createPane('eras').style.zIndex=305;m.createPane('eraLbl').style.zIndex=335;
+ VPANES.forEach((p,i)=>{m.createPane(p).style.zIndex=300+i*10});m.createPane('eras').style.zIndex=305;m.createPane('eraLbl').style.zIndex=355;
  ['base','water','rivers','borders','eras','eraLbl'].forEach(p=>m.getPane(p).style.pointerEvents='none');
  const Rv={base:L.canvas({pane:'base',padding:.3}),water:L.canvas({pane:'water',padding:.3}),rivers:L.canvas({pane:'rivers',padding:.3}),pts:L.canvas({pane:'pts',padding:.3,tolerance:6}),eras:L.canvas({pane:'eras',padding:.3})};
  m.setView(map.getCenter(),map.getZoom(),{animate:false});
  const g=(fc,r,pane)=>L.geoJSON(fc,{renderer:r,pane,interactive:false});
  const land={stroke:true,color:css('--coast'),weight:.6,fillColor:css('--land'),fillOpacity:1},water={stroke:true,color:css('--coast'),weight:.6,fillColor:css('--sea'),fillOpacity:1};
- const B={world:g(BASE.worldLand,Rv.base,'base').setStyle(land),out:g(BASE.worldOut,Rv.base,'base').setStyle(land),land:g(BASE.land,Rv.base,'base').setStyle(land),
+ const B={world:g(BASE.worldLand,Rv.base,'base').setStyle(land),out:g(BASE.worldOut,Rv.base,'base').setStyle({...land,stroke:false}),land:g(BASE.land,Rv.base,'base').setStyle({...land,stroke:false}),coast:g(BASE.coastHi||{type:'FeatureCollection',features:[]},Rv.base,'base').setStyle({color:css('--coast'),weight:.6,fill:false}),
   lakes:g(BASE.lakes,Rv.water,'water').setStyle(water),wlakes:g(BASE.worldLakes,Rv.water,'water').setStyle(water),
   rivers:g({type:'FeatureCollection',features:BASE.rivers.features.filter(f=>f.properties.scalerank<=9)},Rv.rivers,'rivers').setStyle(f=>({color:css('--river'),weight:f.properties.scalerank<=4?1.3:.8,opacity:.9}))};
- const zl=()=>{const z=m.getZoom(),hi=z>=4.5,sw=(l,on)=>on?m.hasLayer(l)||l.addTo(m):m.removeLayer(l);sw(B.world,!hi);sw(B.out,hi);sw(B.land,hi);sw(B.lakes,hi);sw(B.wlakes,!hi);sw(B.rivers,z>=5);m.getContainer().classList.toggle('zA',z<5);m.getContainer().classList.toggle('zlo',z<8)};
+ const zl=()=>{const z=m.getZoom(),hi=z>=4.5,sw=(l,on)=>on?m.hasLayer(l)||l.addTo(m):m.removeLayer(l);sw(B.world,!hi);sw(B.out,hi);sw(B.land,hi);sw(B.coast,hi);sw(B.lakes,hi);sw(B.wlakes,!hi);sw(B.rivers,z>=5);m.getContainer().classList.toggle('zA',z<5);m.getContainer().classList.toggle('zlo',z<8)};
  m.on('zoomend',zl);zl();
  const V={el,m,R:Rv,B,bm:'atlas',tile:null,seg:el.querySelector('.seg'),fg:L.layerGroup().addTo(m),eraL:null,era:'main'};
  // default: compare with the next era after the main map's
@@ -2381,7 +2445,7 @@ function layoutViews(){const w=$('.mapwrap');w.dataset.n=paneCount()+1;$('#linkB
  requestAnimationFrame(()=>{map.invalidateSize();VIEWS.forEach(v=>v.m.invalidateSize())})}
 function addView(){if(paneCount()>=3||isM()||!BASE)return;const V=makeView();VIEWS.push(V);layoutViews();drawViewEra(V);mirrorNow();
  if(!RM)V.el.animate([{opacity:0},{opacity:1}],{duration:300});
- const e=EOV&&EOV.find(x=>x.id===viewEraId(V));toast(e&&V.era!=='main'?`Map ${VIEWS.length+1} shows ${e.t} for comparison. Change it with the button at its top.`:`Map ${VIEWS.length+1} added. Pick its era and style at its top.`)}
+ const e=EOV&&EOV.find(x=>x.id===viewEraId(V));toastOnce('addmap',e&&V.era!=='main'?`Map ${VIEWS.length+1} shows ${e.t} for comparison. Change it with the button at its top.`:`Map ${VIEWS.length+1} added. Pick its era and style at its top.`)}
 function removeView(V){const k=VIEWS.indexOf(V);if(k<0)return;VIEWS.splice(k,1);V.m.remove();V.el.remove();layoutViews()}
 $('#addView').onclick=addView;
 $('#linkBtn').onclick=e=>{LINK=!LINK;const b=e.currentTarget;b.setAttribute('aria-pressed',LINK);b.querySelector('span').textContent=LINK?'Linked':'Unlinked';b.classList.toggle('off',!LINK);if(LINK)VIEWS.forEach(v=>v.m.setView(map.getCenter(),map.getZoom(),{animate:false}))};
@@ -2435,12 +2499,11 @@ setInterval(()=>{if(VIEWS.length&&anim===0)scheduleMirror()},4000);
 const HELPI='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>';
 const TI=(d)=>`<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const TOUR=[
- {i:TI('<circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/>'),t:'Welcome to Every Place',p:'Every place in Scripture, on a real map. Explore where the Bible happened, follow the great journeys, and read it all in order.',v:'“I have given you every place where the sole of your foot will tread.” Joshua 1:3'},
- {i:TI('<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),t:'A few chapters a day',p:'Today gives you a short reading in the order events happened, with its places on the map. Mark it read and the places are stamped in your passport. Miss a day and the plan simply waits.'},
- {i:TI('<path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/>'),t:'Read with the map',p:'In Books, tap the book name to jump anywhere, or type a reference like John 3. While you read, underlined names are places and the map follows along.'},
- {i:TI('<circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="6" r="2.2"/><path d="M7 17.5c5-1 3-6.5 7-8.5 1.5-.8 2.6-1.4 3.2-2"/>'),t:'Follow the journeys',p:'Thirty journeys, from Abraham to Paul’s voyage to Rome. Step through each stop with the verse, photos, and how far they traveled.'},
- {i:TI('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>'),t:'See the gospel spread',p:'Press play in Spread to watch the church grow from Jerusalem to the ends of the earth.'},
- {i:TI('<path d="M4 7h16M4 12h16M4 17h16"/>'),t:'Make it yours',p:'Use the era button on the map to show the borders of each period. The menu has kids mode, presenting, sharing and offline use. Help is always in the menu.'}
+ {i:'<svg xmlns="http://www.w3.org/2000/svg" width="76" height="76" viewBox="0 0 48 48"><defs><clipPath id="rtw"><rect width="48" height="48" rx="11.52"/></clipPath></defs><g clip-path="url(#rtw)"><rect width="48" height="48" fill="#1D4E63"/><g transform="translate(24 25.6) scale(0.8) translate(-24 -26)"><path d="M24 45.5s-14.5-12.8-14.5-24.3a14.5 14.5 0 0 1 29 0c0 11.5-14.5 24.3-14.5 24.3z" fill="none" stroke="#F3EBDC" stroke-width="3.6" stroke-linejoin="round"/><path d="M24.00 10.10 L27.48 18.80 L20.52 18.80z" fill="#F3EBDC"/><path d="M24.00 34.10 L27.48 18.80 L20.52 18.80z" fill="#F3EBDC"/><path d="M32.70 18.80 L24.00 15.32 L24.00 22.28z" fill="#F3EBDC"/><path d="M15.30 18.80 L24.00 15.32 L24.00 22.28z" fill="#F3EBDC"/></g></g></svg>',t:'Welcome to Every Place',p:'Every place in Scripture, on a real map. Explore where the Bible happened, follow the great journeys, and read it all in order.',v:'“I have given you every place where the sole of your foot will tread.” Joshua 1:3'},
+ {i:TI('<path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/>'),t:'Read',p:'Today gives you a few chapters a day, in the order events happened, with their places on the map. Bible lets you open any book or chapter; underlined names are places you can tap. Plan shows the whole year.'},
+ {i:TI('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'),t:'Explore',p:'Journeys follows thirty routes, from Abraham to Paul’s voyage to Rome, stop by stop. Spread lets you press play and watch the gospel go from Jerusalem to the ends of the earth.'},
+ {i:TI('<path d="M3 9l9-4.5L21 9l-9 4.5z"/><path d="M7 11v4.5c1.5 1.3 3 2 5 2s3.5-.7 5-2V11"/><path d="M21 9v5"/>'),t:'Learn',p:'Places A–Z lists every place in Scripture, with dictionary articles and the meaning of each name. Your passport collects the places you read about, and Find it! is a map game for all ages.'},
+ {i:TI('<path d="M4 7h16M4 12h16M4 17h16"/>'),t:'Make it yours',p:'Use the era button on the map to show the borders of each period, and Key to see what the dots mean. The menu has help, kids mode, presenting, sharing and offline use.'}
 ];
 let TOURK=0;
 function showTour(k=0){
@@ -2469,14 +2532,16 @@ function spot(sel,tries=0){
 }
 const HELP=[
  ['Getting started',[
-  ['Your daily reading','Open Today and tap the big button to read. When you finish a chapter, tap “Mark as read” at the bottom. Its places are stamped in your passport.',()=>{setMode('today');spot('#startRead')}],
-  ['Your passport and plan','From Today, open Your passport to see every place you’ve read about, or See the whole plan to jump to any of the 365 days.',()=>{setMode('today');spot('#toPass')}],
+  ['Read, Explore and Learn','The app has three sections. Read has Today, the Bible and the reading plan. Explore has Journeys and the gospel’s Spread. Learn has Places A–Z, your passport and the Find it! game. Each section shows its parts as buttons at the top of the panel.',()=>spot('.tabs')],
+  ['Look up any place','Open Learn › Places A–Z. Filter by name or kind, or jump to a letter. Places with a dictionary article are marked, and open straight to it.',()=>{setMode('places');spot('#plq')}],
+  ['Your daily reading','Open Read › Today and tap the big button to read. When you finish a chapter, tap “Mark as read” at the bottom. Its places are stamped in your passport.',()=>{setMode('today');spot('#startRead')}],
+  ['Your passport and plan','In Read › Today, open Your passport to see every place you’ve read about, or See the whole plan to jump to any of the 365 days.',()=>{setMode('today');spot('#toPass')}],
   ['Replay the welcome tour','A quick six-step introduction to the app.',()=>showTour(0)]]],
  ['Reading the Bible',[
-  ['Go to any book or chapter','Tap the book name at the top of Books (for example “Genesis ⌄”). Pick a book, then a chapter. You can also type a reference like John 3 or Acts 16:9.',()=>{setMode('book');spot('#bkp')}],
+  ['Go to any book or chapter','In Read › Bible, tap the book name at the top (for example “Genesis ⌄”). Pick a book, then a chapter. You can also type a reference like John 3 or Acts 16:9.',()=>{setMode('book');spot('#bkp')}],
   ['Read along with the map','Tap Read chapter. Underlined names are places: tap one to see it on the map, and tap it again for photos and every verse that names it.',()=>{openRead('Acts',16,0);spot('.rv .pn')}],
   ['Move between chapters','Use ‹ and › beside the book name, or the row of chapter numbers. The arrows carry on into the next book.',()=>{openRead(S.rb||'Gen',S.rc||1,0);spot('#rnc')}],
-  ['Who wrote each book','Open a book in Books to see where it was written and who first received it, with the verses that say so.',()=>{S.book='Phil';S.ch=0;setMode('book');spot('.setting')}]]],
+  ['Who wrote each book','Open a book in Read › Bible to see where it was written and who first received it, with the verses that say so.',()=>{S.book='Phil';S.ch=0;setMode('book');spot('.setting')}]]],
  ['The map',[
   ['Borders for each era','The era button on the map shows the kingdoms and empires of that period. “Match what I’m reading” changes them automatically.',()=>{if(S.mode==='history')setMode('book');spot('#eraBtn')}],
   ['Atlas or satellite','Switch the map style with Atlas and Satellite. Satellite works on the website, but not inside Claude’s preview.',()=>spot('#layers .seg')],
@@ -2484,7 +2549,7 @@ const HELP=[
   ['Rivers and regions','Open a river like the Jordan or a region like Galilee to see its full outline on the map.',()=>{const i=D.places.findIndex(p=>p[1]==='jordan');if(i>=0){setMode('book',true);S.book='Josh';openPlace(i,true)}}]]],
  ['Journeys and history',[
   ['Follow a journey','Open Journeys, choose one, and press › to travel stop by stop with the verse, photos, distance and walking time.',()=>{S.j='paul2';S.step=-1;setMode('journey');spot('#ns')}],
-  ['Watch the gospel spread','In Spread, press play. Use the arrows to step through events, or change the speed.',()=>{setMode('history');spot('#pl')}]]],
+  ['Watch the gospel spread','In Explore › Spread, press play. Use the arrows to step through events, or change the speed.',()=>{setMode('history');spot('#pl')}]]],
  ['Teaching and sharing',[
   ['Present on a screen','Open a journey or a chapter and tap the screen icon. Use a clicker or the arrow keys to move, and Esc to exit.',()=>{S.j='paul1';S.step=-1;setMode('journey');spot('[data-present]')}],
   ['Share a link','The share icon copies a link to exactly what you’re looking at, down to a verse or a journey stop.',()=>spot('.share')],
@@ -2513,6 +2578,43 @@ function renderHelp(){
  enter();
 }
 
+
+/* ---------- PLACES A–Z (Learn) ---------- */
+let PLQ='',PLF='all';
+function renderPlaces(fit=true){
+ setHash('places');stopAnim();fg.clearLayers();rg.clearLayers();JR=null;S.place=null;
+ const all=D.places.map((p,i)=>i).sort((a,b)=>P(a)[2].localeCompare(P(b)[2],'en',{sensitivity:'base'}));
+ all.forEach(i=>{const m=mkMinor(i).addTo(fg);m.bindTooltip(esc(P(i)[2]),{className:'lbl auto',direction:'right',offset:[6,0]});m.on('click',()=>openPlace(i,true))});
+ if(fit)goBounds([[29.5,33.6],[34.2,37.2]],{padding:[20,20]});fadePts();
+ panel.innerHTML=`<div class="row between top"><p class="small mute grow" style="margin:6px 0 0">Every place named in the Bible, with dictionary articles from Tyndale and the ISBE, and the meaning of each name.</p>${tools(false)}</div>
+ <div class="plsearch"><input id="plq" type="search" placeholder="Filter places" aria-label="Filter places" value="${esc(PLQ)}" autocomplete="off"></div>
+ <div class="plf" role="group" aria-label="Show"><button data-f="all">All</button><button data-f="town">Towns</button><button data-f="land">Regions</button><button data-f="nature">Nature</button></div>
+ <div class="azbar" id="azbar"></div>
+ <div id="pllist"></div>${credit(['Dictionary: Tyndale Open Bible Dictionary © 2023 Tyndale House Publishers, CC BY-SA 4.0','Hebrew and Greek names: STEPBible.org (CC BY 4.0)'])}`;
+ enter();
+ const NAT=new Set(['mountain','river','valley','hill','body of water','spring','island','mountain range','natural area','well','pool','wadi','ford','cliff','rock','promontory','forest','mountain pass','field','garden','tree','canal']);
+ const kind=t=>t==='settlement'||t==='district in settlement'||t==='structure'||t==='gate'?'town':t==='region'||t==='people group'?'land':NAT.has(t)?'nature':'other';
+ const draw=()=>{
+  const q=PLQ.trim().toLowerCase();
+  const rows=all.filter(i=>{const p=P(i);if(PLF!=='all'&&kind(p[6])!==PLF)return false;return !q||p[2].toLowerCase().includes(q)||(p[10]||[]).some(a=>a.toLowerCase().includes(q))});
+  const by={};rows.forEach(i=>{const L_=P(i)[2][0].toUpperCase();(by[L_]=by[L_]||[]).push(i)});
+  const letters=Object.keys(by).sort();
+  $('#azbar').innerHTML=letters.length>3?letters.map(l=>`<button data-az="${l}">${l}</button>`).join(''):'';
+  $('#pllist').innerHTML=rows.length?letters.map(l=>`<h3 class="azh" id="az-${l}">${l}</h3><ul class="list">${by[l].map(i=>{const p=P(i),r=DICT&&DICT[p[1]];return `<li><button data-p="${i}"><i class="dot c${confC(p[5])}"></i><span>${esc(p[2])}<span class="t">${esc(typeName(p[6]))}${r&&r.m&&r.m[3]?` · “${esc(r.m[3])}”`:''}</span></span><span class="n">${r&&(r.t||r.i)?'<span class="dk" title="Has a dictionary article">Article</span>':''}</span></button></li>`}).join('')}</ul>`).join(''):'<p class="mute">No places match.</p>';
+  $('#plf')&&0;panel.querySelectorAll('.plf button').forEach(b=>b.classList.toggle('on',b.dataset.f===PLF));
+ };
+ draw();if(!DICT)loadDict().then(()=>{if(S.mode==='places'&&S.place==null)draw()}).catch(()=>{});
+ $('#plq').oninput=e=>{PLQ=e.target.value;draw()};
+ panel.querySelector('.plf').onclick=e=>{const b=e.target.closest('[data-f]');if(b){PLF=b.dataset.f;draw()}};
+ $('#azbar').onclick=e=>{const b=e.target.closest('[data-az]');if(!b)return;const h=$('#az-'+b.dataset.az);if(h)panel.scrollTo({top:panel.scrollTop+h.getBoundingClientRect().top-panel.getBoundingClientRect().top-8,behavior:'instant'})};
+ $('#pllist').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const i=+b.dataset.p,r=DICT&&DICT[P(i)[1]];S.ptab=r&&(r.t||r.i)?'d':'v';openPlace(i,true)};
+}
+
+/* ---------- MAP KEY ---------- */
+{const b=$('#keyBtn'),pop=$('#keyPop');
+ b.onclick=e=>{e.stopPropagation();const o=pop.hidden;pop.hidden=!o;b.setAttribute('aria-expanded',o);if(o&&isM())setSheet('peek')};
+ document.addEventListener('click',e=>{if(!pop.hidden&&!e.target.closest('#mapkey')){pop.hidden=true;b.setAttribute('aria-expanded','false')}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){pop.hidden=true;b.setAttribute('aria-expanded','false');b.focus()}});}
 
 /* ---------- SOURCES AND CREDITS ---------- */
 const SRC=[
@@ -2585,16 +2687,18 @@ function applyPW(save){
 
 /* ---------- shell ---------- */
 function credit(extra){const x=(extra||[]).map(t=>`<li>${t}</li>`).join('');return `<details class="credit"><summary>Sources</summary><ul><li>Places: OpenBible.info (CC BY 4.0)</li><li>Scripture: Berean Standard Bible (public domain)</li><li>Map: Natural Earth; borders from Cliopatria/Seshat (CC BY 4.0)</li>${x}</ul><a href="#sources" class="srcLink">All sources and licenses</a></details>`}
+function resetScroll(){panel.scrollTo({top:0,behavior:'instant'});panel.style.overflowY='hidden';void panel.offsetHeight;panel.scrollTop=0;requestAnimationFrame(()=>{panel.style.overflowY=''})}
 function setMode(m,quiet){
  if(PRES&&m==='game')presEnd();
- S.mode=m;stop();stopAnim();{const h=$('#hud');h.classList.remove('on');h.hidden=true}if(!PRES)setSheet('half');panel.scrollTop=0;panel.classList.remove('reading');pressTab(m);zoomLayers();
+ S.mode=m;stop();stopAnim();{const h=$('#hud');h.classList.remove('on');h.hidden=true}if(!PRES)setSheet('half');resetScroll();panel.classList.remove('reading');pressTab(m);zoomLayers();
  if(quiet)return;
  S.planDay=null;
- if(m==='help')renderHelp();else if(m==='sources')renderSources();else if(m==='today')renderToday(true);else if(m==='plan')renderPlan();else if(m==='passport')renderPassport(true);else if(m==='book')renderBook(true);else if(m==='journey')renderJourney(true);else if(m==='game'){G=null;renderGame()}else renderHistory(true);
- panel.scrollTop=0;
+ if(m==='help')renderHelp();else if(m==='sources')renderSources();else if(m==='places')renderPlaces();else if(m==='today')renderToday(true);else if(m==='plan')renderPlan();else if(m==='passport')renderPassport(true);else if(m==='book')renderBook(true);else if(m==='journey')renderJourney(true);else if(m==='game'){G=null;renderGame()}else renderHistory(true);
+ resetScroll();
 }
 function drawMode(){if(!D)return;if(S.mode==='today'){renderToday(false);return}if(S.mode==='passport'){renderPassport(false);return}if(S.mode==='plan')return;if(S.place!=null&&S.mode==='book')return;if(S.mode==='read'){if(BSB[S.rb])renderRead(BSB[S.rb],S.rv);return}if(S.mode==='game')return;if(S.mode==='history'&&S.ev!=null){openEvent(S.ev);return}JR=null;S.mode==='book'?renderBook(false):S.mode==='journey'?renderJourney(false):renderHistory(false)}
-document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b){S.j=null;S.step=-1;setMode(b.dataset.mode)}};
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.j=null;S.step=-1;const g=b.dataset.group;setMode(GLAST[g])};
+$('#subnav').onclick=e=>{const b=e.target.closest('[data-sub]');if(!b)return;S.j=null;S.step=-1;setMode(b.dataset.sub)};
 const q=$('#q'),res=$('#results');
 q.oninput=()=>{const t=q.value.trim().toLowerCase();if(t.length<2){res.hidden=true;return}
  const hits=D.places.map((p,i)=>[p,i]).filter(([p])=>p[2].toLowerCase().startsWith(t)||(p[10]||[]).some(a=>a.toLowerCase().startsWith(t))).sort((a,b)=>b[0][9].length-a[0][9].length).slice(0,8);
@@ -2621,6 +2725,7 @@ function route(){
  else if(h==='passport')setMode('passport');
  else if(h==='help')setMode('help');
  else if(h==='sources')setMode('sources');
+ else if(h==='places')setMode('places');
  else setMode('today');
 }
 const mq=matchMedia('(prefers-color-scheme: dark)');
