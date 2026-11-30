@@ -1387,7 +1387,7 @@ const panel=$('#panel');
   if(show&&!tt){tt=document.createElement('span');tt.className='stt';tt.setAttribute('aria-hidden','true');row.insertBefore(tt,row.children[1]||null)}
   if(tt){if(show)tt.textContent=h2.textContent;tt.classList.toggle('on',!!show)}})},{passive:true});}
 let D,V,BASE,BK={},BOOKIDX={},BYBOOK={};
-const S={mode:'book',book:'Gen',ch:0,place:null,j:null,step:-1,year:2010,ev:null,from:null};
+const S={mode:'book',book:'Gen',ch:0,place:null,j:null,step:-1,year:2010,ev:null,from:null};S.year=9999;
 const ERAS=[[100,'Apostolic age'],[600,'Early church'],[1500,'Middle Ages'],[1700,'Reformation'],[1900,'Modern missions'],[3000,'Global church']];
 const ERACOL=['#f5a88a','#ee8260','#e2582f','#c43f1f','#962d15','#5f1b0c'];
 const KIND={s:'Scripture',h:'History',t:'Tradition'};
@@ -1808,11 +1808,12 @@ const eraOf=y=>ERAS.findIndex(e=>y<e[0]);
 let timer=null,HM={},HLAST=null,PSPEED=1,PRAF=0,PHOLD=0,HUDT=0;
 const PLAYI='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.52.85l10.3-6.4a1 1 0 0 0 0-1.7L9.52 4.75A1 1 0 0 0 8 5.6z"/></svg>';
 const PAUSEI='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.3"/><rect x="13.5" y="5" width="4" height="14" rx="1.3"/></svg>';
-const yrTxt=y=>y>=2010?'Today':'AD '+Math.floor(y);
+const YMAX=()=>Math.ceil(D.history[D.history.length-1][0]);
+const yrTxt=y=>y>=YMAX()?'Today':'AD '+Math.floor(y);
 function evYear(h){const t=h[1];if(h[0]>=1000||/AD/.test(t))return t;return t.startsWith('c. ')?'c. AD '+t.slice(3):'AD '+t}
 function yearLabel(){const last=D.history.filter(h=>h[0]<=S.year).pop();return last&&Math.ceil(last[0])===S.year?evYear(last):yrTxt(S.year)}
 function renderHistory(fit){
- setHash('spread');S.ev=null;stopAnim();rg.clearLayers();fg.clearLayers();HM={};HLAST=null;
+ S.year=Math.min(S.year,YMAX());setHash('spread');S.ev=null;stopAnim();rg.clearLayers();fg.clearLayers();HM={};HLAST=null;
  const H=D.history,pew=D.pew;
  if(fit)goBounds(H.map(h=>[h[4],h[3]]),{padding:[20,20]});
  panel.innerHTML=`
@@ -1821,7 +1822,7 @@ function renderHistory(fit){
   <button class="pbtn" id="pl" aria-label="Play">${PLAYI}</button>
   <div class="pmeta"><span class="pyear" id="yl"></span><span class="pnow" id="pn"></span></div>
  </div>
- <input type="range" id="yr" min="30" max="2010" step="1" value="${S.year}" aria-label="Year">
+ <input type="range" id="yr" min="30" max="${YMAX()}" step="1" value="${Math.min(S.year,YMAX())}" aria-label="Year">
  <div class="pctl">
   <button class="icon sm" id="prs" aria-label="Start over" title="Start over"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
   <button class="icon sm" id="ppv" aria-label="Previous event" title="Previous event">‹</button>
