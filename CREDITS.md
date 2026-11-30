@@ -17,6 +17,19 @@ Every Place gathers the work of scholars, mapmakers and photographers and puts i
 - **International Standard Bible Encyclopedia**: James Orr, general editor (Chicago: Howard-Severance, 1915). Public domain. Digital text from the CrossWire SWORD ISBE module, via [Bible Resources ISBE](https://github.com/icfmp/Bible-Resources-ISBE).
 - **STEPBible Data**: data created by [STEPBible.org](https://github.com/STEPBible/STEPBible-Data) based on work at Tyndale House, Cambridge. CC BY 4.0. Used for the Hebrew or Greek form of each place name (TIPNR) and its meaning (TBESH and TBESG, which abridge Brown-Driver-Briggs). Changes: the relevant fields were extracted and matched to places.
 
+## Other languages
+- **Public-domain Bibles**: Reina-Valera 1909 (Spanish), Biblia Gdańska 1881 (Polish), Kougo 1955 (Japanese), Korean Revised Version 1952/1961, Chinese Union Version (Simplified), Vietnamese Cadman 1934. Public domain. Digital text from [open-bibles](https://github.com/seven1m/open-bibles). Changes: split into one file per book.
+
+## People and events
+- **[Theographic Bible Metadata](https://github.com/robertrouse/theographic-bible-metadata)**, Robert Rouse (viz.bible). CC BY-SA 4.0. Changes: people and events matched to this app's places, and person–place links added from verses naming both. The derived file people.json is shared under the same license. Descriptions are from Easton's Bible Dictionary (1897), public domain.
+
+## Roman roads
+- **[Ancient World Mapping Center geodata](https://github.com/AWMC/geodata)**, derived from the Barrington Atlas of the Greek and Roman World. ODC Open Database License (ODbL) 1.0. Changes: roads in the Mediterranean and Near East simplified, and journey legs routed along them. The derived file roads.json is shared under the ODbL.
+
+## The unfinished task
+- **[Joshua Project](https://joshuaproject.net)**: country and people group figures as of December 2025, from a packaged copy of the Joshua Project API ([joshua-project-data](https://github.com/data-poems/joshua-project-data)). Data provided by Joshua Project. Used under its terms of use for non-commercial teaching and prayer.
+- **[world-atlas](https://github.com/topojson/world-atlas)** country shapes, from Natural Earth. Public domain.
+
 ## Photos
 - **[Wikimedia Commons](https://commons.wikimedia.org/)** contributors. Each photo's photographer and license are shown in the app when the photo is opened, with a link to its Commons page.
 
@@ -24,7 +37,7 @@ Every Place gathers the work of scholars, mapmakers and photographers and puts i
 - Pew Research Center, ["Global Christianity: A Report on the Size and Distribution of the World's Christian Population,"](https://www.pewresearch.org/religion/2011/12/19/global-christianity-exec/) December 19, 2011. Used for the 2010 percentages.
 
 ## Compiled for this app
-- **Journeys**: each stop is tied to the Scripture references shown with it. Distances are straight lines between places, and travel times assume about 20 miles a day on foot.
+- **Journeys**: each stop is tied to the Scripture references shown with it. For New Testament journeys, legs follow a known Roman road where there is one; other distances are straight lines between places, and travel times assume about 20 miles a day on foot.
 - **Book settings**: where each book was written and who first received it, following traditional views and widely held scholarly positions, with passages cited where the Bible itself says.
 - **Church history timeline**: events after the New Testament come from standard accounts of church history. Dates are approximate.
 - **Reading plan**: a one-year plan through the whole Bible.
